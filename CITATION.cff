@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite this software if you use the implementation or reported aggregates."
+type: software
+title: "Localization Inflation and Deflation"
+authors:
+  - family-names: Bae
+    given-names: Jinwoo
+version: "0.2.0"
+keywords:
+  - object detection
+  - bounding box refinement
+  - uncertainty estimation
+repository-code: "https://github.com/ReviveCoding/localization-inflation-deflation"

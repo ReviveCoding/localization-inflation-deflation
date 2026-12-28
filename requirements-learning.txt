@@ -1,0 +1,4 @@
+-r requirements.txt
+scipy>=1.11,<2
+torch>=2.6,<3
+opencv-python-headless>=4.10,<5

@@ -1,0 +1,2 @@
+# Core demo and numerical tests. A local C++17 compiler with OpenMP is also needed.
+numpy>=1.26,<3

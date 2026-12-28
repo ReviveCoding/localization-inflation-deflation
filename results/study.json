@@ -1,0 +1,105 @@
+{
+  "version": "0.2.0",
+  "study": "LI 1.5 + LD 1.2",
+  "frozen_policy": "A/M07",
+  "locked_sha256": "94d1e95aa4245cdd9e24e00a3e45b77867d6d8897041f625adab49dc2ad23b57",
+  "development": {
+    "conditions": 25,
+    "blocks": 9600,
+    "rows": 6432000,
+    "files": 400,
+    "seeds": [
+      1501,
+      1502,
+      1503,
+      1504,
+      1505
+    ]
+  },
+  "samples": {
+    "validation": {
+      "role": "primary",
+      "counts": {
+        "images": 822,
+        "GT": 1632,
+        "detected": 1816,
+        "n": 1196,
+        "groups": 655,
+        "selected": 822,
+        "dropped": 0,
+        "unmatched_GT": 436,
+        "unmatched_detections": 620
+      },
+      "rows": 2691,
+      "primary": {
+        "claims": 10,
+        "alpha": 0.04,
+        "planned_draws": 999999,
+        "seed": 1501,
+        "cluster_t_df": 654,
+        "planned_endpoints": 84,
+        "unique_bootstrapped_endpoints": 54,
+        "status": {
+          "tested": 10
+        },
+        "rejected": 1
+      },
+      "panel": {
+        "claims": 2680,
+        "alpha": 0.01,
+        "planned_draws": 9999999,
+        "seed": 1501,
+        "cluster_t_df": 654,
+        "planned_endpoints": 20100,
+        "unique_bootstrapped_endpoints": 0,
+        "status": {
+          "screened_holm_lower_bound": 2672,
+          "insufficient_cluster_support_or_zero_se": 8
+        },
+        "rejected": 0
+      }
+    },
+    "test": {
+      "role": "separate_exploratory_replication",
+      "counts": {
+        "images": 227,
+        "GT": 420,
+        "detected": 473,
+        "n": 319,
+        "groups": 181,
+        "selected": 227,
+        "dropped": 0,
+        "unmatched_GT": 101,
+        "unmatched_detections": 154
+      },
+      "rows": 2691,
+      "primary": {
+        "claims": 10,
+        "alpha": 0.04,
+        "planned_draws": 999999,
+        "seed": 1501,
+        "cluster_t_df": 180,
+        "planned_endpoints": 84,
+        "unique_bootstrapped_endpoints": 54,
+        "status": {
+          "tested": 10
+        },
+        "rejected": 1
+      },
+      "panel": {
+        "claims": 2680,
+        "alpha": 0.01,
+        "planned_draws": 9999999,
+        "seed": 1501,
+        "cluster_t_df": 180,
+        "planned_endpoints": 20100,
+        "unique_bootstrapped_endpoints": 0,
+        "status": {
+          "screened_holm_lower_bound": 2672,
+          "insufficient_cluster_support_or_zero_se": 8
+        },
+        "rejected": 0
+      }
+    }
+  }
+}

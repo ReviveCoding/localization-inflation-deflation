@@ -1,0 +1,26 @@
+condition,environment,dataset,detector,iou,group,historical_n,historical_groups,role
+s_main,BDD100K s,BDD100K,s,0.5,drive,47490,5652,historical_development_only
+m_detector,BDD100K m,BDD100K,m,0.5,drive,54511,5703,historical_development_only
+kitti_new,KITTI additional,KITTI,s,0.5,sequence,22344,53,historical_development_only
+s_external,KITTI original,KITTI,s,0.5,sequence,340,5,historical_development_only
+city,Cityscapes,Cityscapes,s,0.5,city,16855,21,historical_development_only
+coco17,COCO 2017,COCO 2017,s,0.5,source group,1163,429,historical_development_only
+visdrone,VisDrone,VisDrone,s,0.5,sequence,52462,280,historical_development_only
+new,Open Images original,Open Images,s,0.5,author,2999,1665,historical_development_only
+fresh,Open Images new,Open Images,s,0.5,author,3019,1668,historical_development_only
+voc03,VOC combined IoU >= 0.3,VOC,s,0.3,image family,4497,2335,historical_development_only
+v07test03,VOC 2007 test IoU >= 0.3,VOC,s,0.3,image family,1299,673,historical_development_only
+v07tv03,VOC 2007 trainval IoU >= 0.3,VOC,s,0.3,image family,1352,647,historical_development_only
+v12tv03,VOC 2012 trainval IoU >= 0.3,VOC,s,0.3,image family,1846,1015,historical_development_only
+voc04,VOC combined IoU >= 0.4,VOC,s,0.4,image family,4438,2323,historical_development_only
+v07test04,VOC 2007 test IoU >= 0.4,VOC,s,0.4,image family,1284,670,historical_development_only
+v07tv04,VOC 2007 trainval IoU >= 0.4,VOC,s,0.4,image family,1340,646,historical_development_only
+v12tv04,VOC 2012 trainval IoU >= 0.4,VOC,s,0.4,image family,1814,1007,historical_development_only
+voc05,VOC combined IoU >= 0.5,VOC,s,0.5,image family,4368,2314,historical_development_only
+v07test05,VOC 2007 test IoU >= 0.5,VOC,s,0.5,image family,1272,668,historical_development_only
+v07tv05,VOC 2007 trainval IoU >= 0.5,VOC,s,0.5,image family,1318,646,historical_development_only
+v12tv05,VOC 2012 trainval IoU >= 0.5,VOC,s,0.5,image family,1778,1000,historical_development_only
+voc06,VOC combined IoU >= 0.6,VOC,s,0.6,image family,4191,2278,historical_development_only
+v07test06,VOC 2007 test IoU >= 0.6,VOC,s,0.6,image family,1227,661,historical_development_only
+v07tv06,VOC 2007 trainval IoU >= 0.6,VOC,s,0.6,image family,1271,638,historical_development_only
+v12tv06,VOC 2012 trainval IoU >= 0.6,VOC,s,0.6,image family,1693,979,historical_development_only

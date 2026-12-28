@@ -1,0 +1,55 @@
+name: Research checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  numerical-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify the archived results
+        run: python verify.py
+      - run: python -m pip install -r requirements.txt
+      - name: Exercise geometry and the native decision solver
+        run: |
+          python -m lild.demo
+          python -m unittest tests.test_core tests.test_pretrained.Inputs -v
+      - name: Rebuild the figures from source
+        run: |
+          python -m scripts.draw_example
+          python -m scripts.draw_results
+          git diff --exit-code -- docs
+  pretrained:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LILD_WEIGHTS: lild-weights-v0.2.0.zip
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install CPU dependencies
+        run: |
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -r requirements-learning.txt
+      - name: Check all pretrained models
+        run: |
+          curl -fsSL -o "$LILD_WEIGHTS" "https://github.com/ReviveCoding/localization-inflation-deflation/releases/download/v0.2.0/$LILD_WEIGHTS"
+          python -m unittest discover -v

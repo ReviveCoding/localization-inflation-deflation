@@ -1,0 +1,671 @@
+key,kind,li_id,inflation,deflation
+A/M01,proposal,A,LI Raw,LD Directional Recombination
+A/M02,proposal,A,LI Raw,LD Bidirectional Recombination
+A/M03,proposal,A,LI Raw,LD Marginal Occupancy
+A/M04,proposal,A,LI Raw,LD Area Exchange
+A/M05,proposal,A,LI Raw,LD Adaptive Area Exchange
+A/M06,proposal,A,LI Raw,LD Calibrated Gain
+A/M07,proposal,A,LI Raw,LD Distributionally Robust
+A/M08,proposal,A,LI Raw,LD Directional Mixture of Experts
+A/M09,proposal,A,LI Raw,LD Sequential Boundary
+A/M10,proposal,A,LI Raw,LD Joint Risk-Constrained Pareto
+A13/M01,proposal,A13,LI Residual,LD Directional Recombination
+A13/M02,proposal,A13,LI Residual,LD Bidirectional Recombination
+A13/M03,proposal,A13,LI Residual,LD Marginal Occupancy
+A13/M04,proposal,A13,LI Residual,LD Area Exchange
+A13/M05,proposal,A13,LI Residual,LD Adaptive Area Exchange
+A13/M06,proposal,A13,LI Residual,LD Calibrated Gain
+A13/M07,proposal,A13,LI Residual,LD Distributionally Robust
+A13/M08,proposal,A13,LI Residual,LD Directional Mixture of Experts
+A13/M09,proposal,A13,LI Residual,LD Sequential Boundary
+A13/M10,proposal,A13,LI Residual,LD Joint Risk-Constrained Pareto
+AdaptiveAllocation/M01,proposal,AdaptiveAllocation,LI Adaptive Allocation,LD Directional Recombination
+AdaptiveAllocation/M02,proposal,AdaptiveAllocation,LI Adaptive Allocation,LD Bidirectional Recombination
+AdaptiveAllocation/M03,proposal,AdaptiveAllocation,LI Adaptive Allocation,LD Marginal Occupancy
+AdaptiveAllocation/M04,proposal,AdaptiveAllocation,LI Adaptive Allocation,LD Area Exchange
+AdaptiveAllocation/M05,proposal,AdaptiveAllocation,LI Adaptive Allocation,LD Adaptive Area Exchange
+AdaptiveAllocation/M06,proposal,AdaptiveAllocation,LI Adaptive Allocation,LD Calibrated Gain
+AdaptiveAllocation/M07,proposal,AdaptiveAllocation,LI Adaptive Allocation,LD Distributionally Robust
+AdaptiveAllocation/M08,proposal,AdaptiveAllocation,LI Adaptive Allocation,LD Directional Mixture of Experts
+AdaptiveAllocation/M09,proposal,AdaptiveAllocation,LI Adaptive Allocation,LD Sequential Boundary
+AdaptiveAllocation/M10,proposal,AdaptiveAllocation,LI Adaptive Allocation,LD Joint Risk-Constrained Pareto
+AdaptiveFixed/M01,proposal,AdaptiveFixed,Adaptive + Fixed Distance,LD Directional Recombination
+AdaptiveFixed/M02,proposal,AdaptiveFixed,Adaptive + Fixed Distance,LD Bidirectional Recombination
+AdaptiveFixed/M03,proposal,AdaptiveFixed,Adaptive + Fixed Distance,LD Marginal Occupancy
+AdaptiveFixed/M04,proposal,AdaptiveFixed,Adaptive + Fixed Distance,LD Area Exchange
+AdaptiveFixed/M05,proposal,AdaptiveFixed,Adaptive + Fixed Distance,LD Adaptive Area Exchange
+AdaptiveFixed/M06,proposal,AdaptiveFixed,Adaptive + Fixed Distance,LD Calibrated Gain
+AdaptiveFixed/M07,proposal,AdaptiveFixed,Adaptive + Fixed Distance,LD Distributionally Robust
+AdaptiveFixed/M08,proposal,AdaptiveFixed,Adaptive + Fixed Distance,LD Directional Mixture of Experts
+AdaptiveFixed/M09,proposal,AdaptiveFixed,Adaptive + Fixed Distance,LD Sequential Boundary
+AdaptiveFixed/M10,proposal,AdaptiveFixed,Adaptive + Fixed Distance,LD Joint Risk-Constrained Pareto
+AdaptiveFrontier/M01,proposal,AdaptiveFrontier,LI Adaptive Frontier,LD Directional Recombination
+AdaptiveFrontier/M02,proposal,AdaptiveFrontier,LI Adaptive Frontier,LD Bidirectional Recombination
+AdaptiveFrontier/M03,proposal,AdaptiveFrontier,LI Adaptive Frontier,LD Marginal Occupancy
+AdaptiveFrontier/M04,proposal,AdaptiveFrontier,LI Adaptive Frontier,LD Area Exchange
+AdaptiveFrontier/M05,proposal,AdaptiveFrontier,LI Adaptive Frontier,LD Adaptive Area Exchange
+AdaptiveFrontier/M06,proposal,AdaptiveFrontier,LI Adaptive Frontier,LD Calibrated Gain
+AdaptiveFrontier/M07,proposal,AdaptiveFrontier,LI Adaptive Frontier,LD Distributionally Robust
+AdaptiveFrontier/M08,proposal,AdaptiveFrontier,LI Adaptive Frontier,LD Directional Mixture of Experts
+AdaptiveFrontier/M09,proposal,AdaptiveFrontier,LI Adaptive Frontier,LD Sequential Boundary
+AdaptiveFrontier/M10,proposal,AdaptiveFrontier,LI Adaptive Frontier,LD Joint Risk-Constrained Pareto
+AdaptiveJoint/M01,proposal,AdaptiveJoint,LI Adaptive Joint,LD Directional Recombination
+AdaptiveJoint/M02,proposal,AdaptiveJoint,LI Adaptive Joint,LD Bidirectional Recombination
+AdaptiveJoint/M03,proposal,AdaptiveJoint,LI Adaptive Joint,LD Marginal Occupancy
+AdaptiveJoint/M04,proposal,AdaptiveJoint,LI Adaptive Joint,LD Area Exchange
+AdaptiveJoint/M05,proposal,AdaptiveJoint,LI Adaptive Joint,LD Adaptive Area Exchange
+AdaptiveJoint/M06,proposal,AdaptiveJoint,LI Adaptive Joint,LD Calibrated Gain
+AdaptiveJoint/M07,proposal,AdaptiveJoint,LI Adaptive Joint,LD Distributionally Robust
+AdaptiveJoint/M08,proposal,AdaptiveJoint,LI Adaptive Joint,LD Directional Mixture of Experts
+AdaptiveJoint/M09,proposal,AdaptiveJoint,LI Adaptive Joint,LD Sequential Boundary
+AdaptiveJoint/M10,proposal,AdaptiveJoint,LI Adaptive Joint,LD Joint Risk-Constrained Pareto
+AdaptivePlus/M01,proposal,AdaptivePlus,LI Adaptive Plus,LD Directional Recombination
+AdaptivePlus/M02,proposal,AdaptivePlus,LI Adaptive Plus,LD Bidirectional Recombination
+AdaptivePlus/M03,proposal,AdaptivePlus,LI Adaptive Plus,LD Marginal Occupancy
+AdaptivePlus/M04,proposal,AdaptivePlus,LI Adaptive Plus,LD Area Exchange
+AdaptivePlus/M05,proposal,AdaptivePlus,LI Adaptive Plus,LD Adaptive Area Exchange
+AdaptivePlus/M06,proposal,AdaptivePlus,LI Adaptive Plus,LD Calibrated Gain
+AdaptivePlus/M07,proposal,AdaptivePlus,LI Adaptive Plus,LD Distributionally Robust
+AdaptivePlus/M08,proposal,AdaptivePlus,LI Adaptive Plus,LD Directional Mixture of Experts
+AdaptivePlus/M09,proposal,AdaptivePlus,LI Adaptive Plus,LD Sequential Boundary
+AdaptivePlus/M10,proposal,AdaptivePlus,LI Adaptive Plus,LD Joint Risk-Constrained Pareto
+AdaptiveReallocation/M01,proposal,AdaptiveReallocation,LI Adaptive Reallocation,LD Directional Recombination
+AdaptiveReallocation/M02,proposal,AdaptiveReallocation,LI Adaptive Reallocation,LD Bidirectional Recombination
+AdaptiveReallocation/M03,proposal,AdaptiveReallocation,LI Adaptive Reallocation,LD Marginal Occupancy
+AdaptiveReallocation/M04,proposal,AdaptiveReallocation,LI Adaptive Reallocation,LD Area Exchange
+AdaptiveReallocation/M05,proposal,AdaptiveReallocation,LI Adaptive Reallocation,LD Adaptive Area Exchange
+AdaptiveReallocation/M06,proposal,AdaptiveReallocation,LI Adaptive Reallocation,LD Calibrated Gain
+AdaptiveReallocation/M07,proposal,AdaptiveReallocation,LI Adaptive Reallocation,LD Distributionally Robust
+AdaptiveReallocation/M08,proposal,AdaptiveReallocation,LI Adaptive Reallocation,LD Directional Mixture of Experts
+AdaptiveReallocation/M09,proposal,AdaptiveReallocation,LI Adaptive Reallocation,LD Sequential Boundary
+AdaptiveReallocation/M10,proposal,AdaptiveReallocation,LI Adaptive Reallocation,LD Joint Risk-Constrained Pareto
+AllocationOnly/M01,proposal,AllocationOnly,Risk Allocation Only,LD Directional Recombination
+AllocationOnly/M02,proposal,AllocationOnly,Risk Allocation Only,LD Bidirectional Recombination
+AllocationOnly/M03,proposal,AllocationOnly,Risk Allocation Only,LD Marginal Occupancy
+AllocationOnly/M04,proposal,AllocationOnly,Risk Allocation Only,LD Area Exchange
+AllocationOnly/M05,proposal,AllocationOnly,Risk Allocation Only,LD Adaptive Area Exchange
+AllocationOnly/M06,proposal,AllocationOnly,Risk Allocation Only,LD Calibrated Gain
+AllocationOnly/M07,proposal,AllocationOnly,Risk Allocation Only,LD Distributionally Robust
+AllocationOnly/M08,proposal,AllocationOnly,Risk Allocation Only,LD Directional Mixture of Experts
+AllocationOnly/M09,proposal,AllocationOnly,Risk Allocation Only,LD Sequential Boundary
+AllocationOnly/M10,proposal,AllocationOnly,Risk Allocation Only,LD Joint Risk-Constrained Pareto
+B0/M01,proposal,B0,Original Detector,LD Directional Recombination
+B0/M02,proposal,B0,Original Detector,LD Bidirectional Recombination
+B0/M03,proposal,B0,Original Detector,LD Marginal Occupancy
+B0/M04,proposal,B0,Original Detector,LD Area Exchange
+B0/M05,proposal,B0,Original Detector,LD Adaptive Area Exchange
+B0/M06,proposal,B0,Original Detector,LD Calibrated Gain
+B0/M07,proposal,B0,Original Detector,LD Distributionally Robust
+B0/M08,proposal,B0,Original Detector,LD Directional Mixture of Experts
+B0/M09,proposal,B0,Original Detector,LD Sequential Boundary
+B0/M10,proposal,B0,Original Detector,LD Joint Risk-Constrained Pareto
+B1/M01,proposal,B1,Uniform Expansion,LD Directional Recombination
+B1/M02,proposal,B1,Uniform Expansion,LD Bidirectional Recombination
+B1/M03,proposal,B1,Uniform Expansion,LD Marginal Occupancy
+B1/M04,proposal,B1,Uniform Expansion,LD Area Exchange
+B1/M05,proposal,B1,Uniform Expansion,LD Adaptive Area Exchange
+B1/M06,proposal,B1,Uniform Expansion,LD Calibrated Gain
+B1/M07,proposal,B1,Uniform Expansion,LD Distributionally Robust
+B1/M08,proposal,B1,Uniform Expansion,LD Directional Mixture of Experts
+B1/M09,proposal,B1,Uniform Expansion,LD Sequential Boundary
+B1/M10,proposal,B1,Uniform Expansion,LD Joint Risk-Constrained Pareto
+B10/M01,proposal,B10,ExtraTrees Expansion,LD Directional Recombination
+B10/M02,proposal,B10,ExtraTrees Expansion,LD Bidirectional Recombination
+B10/M03,proposal,B10,ExtraTrees Expansion,LD Marginal Occupancy
+B10/M04,proposal,B10,ExtraTrees Expansion,LD Area Exchange
+B10/M05,proposal,B10,ExtraTrees Expansion,LD Adaptive Area Exchange
+B10/M06,proposal,B10,ExtraTrees Expansion,LD Calibrated Gain
+B10/M07,proposal,B10,ExtraTrees Expansion,LD Distributionally Robust
+B10/M08,proposal,B10,ExtraTrees Expansion,LD Directional Mixture of Experts
+B10/M09,proposal,B10,ExtraTrees Expansion,LD Sequential Boundary
+B10/M10,proposal,B10,ExtraTrees Expansion,LD Joint Risk-Constrained Pareto
+B11/M01,proposal,B11,Detector Feature Regression,LD Directional Recombination
+B11/M02,proposal,B11,Detector Feature Regression,LD Bidirectional Recombination
+B11/M03,proposal,B11,Detector Feature Regression,LD Marginal Occupancy
+B11/M04,proposal,B11,Detector Feature Regression,LD Area Exchange
+B11/M05,proposal,B11,Detector Feature Regression,LD Adaptive Area Exchange
+B11/M06,proposal,B11,Detector Feature Regression,LD Calibrated Gain
+B11/M07,proposal,B11,Detector Feature Regression,LD Distributionally Robust
+B11/M08,proposal,B11,Detector Feature Regression,LD Directional Mixture of Experts
+B11/M09,proposal,B11,Detector Feature Regression,LD Sequential Boundary
+B11/M10,proposal,B11,Detector Feature Regression,LD Joint Risk-Constrained Pareto
+B12/M01,proposal,B12,Location and Frame Regression,LD Directional Recombination
+B12/M02,proposal,B12,Location and Frame Regression,LD Bidirectional Recombination
+B12/M03,proposal,B12,Location and Frame Regression,LD Marginal Occupancy
+B12/M04,proposal,B12,Location and Frame Regression,LD Area Exchange
+B12/M05,proposal,B12,Location and Frame Regression,LD Adaptive Area Exchange
+B12/M06,proposal,B12,Location and Frame Regression,LD Calibrated Gain
+B12/M07,proposal,B12,Location and Frame Regression,LD Distributionally Robust
+B12/M08,proposal,B12,Location and Frame Regression,LD Directional Mixture of Experts
+B12/M09,proposal,B12,Location and Frame Regression,LD Sequential Boundary
+B12/M10,proposal,B12,Location and Frame Regression,LD Joint Risk-Constrained Pareto
+B13/M01,proposal,B13,LI Adaptive,LD Directional Recombination
+B13/M02,proposal,B13,LI Adaptive,LD Bidirectional Recombination
+B13/M03,proposal,B13,LI Adaptive,LD Marginal Occupancy
+B13/M04,proposal,B13,LI Adaptive,LD Area Exchange
+B13/M05,proposal,B13,LI Adaptive,LD Adaptive Area Exchange
+B13/M06,proposal,B13,LI Adaptive,LD Calibrated Gain
+B13/M07,proposal,B13,LI Adaptive,LD Distributionally Robust
+B13/M08,proposal,B13,LI Adaptive,LD Directional Mixture of Experts
+B13/M09,proposal,B13,LI Adaptive,LD Sequential Boundary
+B13/M10,proposal,B13,LI Adaptive,LD Joint Risk-Constrained Pareto
+B13_base/M01,proposal,B13_base,Scale and Shape Regression,LD Directional Recombination
+B13_base/M02,proposal,B13_base,Scale and Shape Regression,LD Bidirectional Recombination
+B13_base/M03,proposal,B13_base,Scale and Shape Regression,LD Marginal Occupancy
+B13_base/M04,proposal,B13_base,Scale and Shape Regression,LD Area Exchange
+B13_base/M05,proposal,B13_base,Scale and Shape Regression,LD Adaptive Area Exchange
+B13_base/M06,proposal,B13_base,Scale and Shape Regression,LD Calibrated Gain
+B13_base/M07,proposal,B13_base,Scale and Shape Regression,LD Distributionally Robust
+B13_base/M08,proposal,B13_base,Scale and Shape Regression,LD Directional Mixture of Experts
+B13_base/M09,proposal,B13_base,Scale and Shape Regression,LD Sequential Boundary
+B13_base/M10,proposal,B13_base,Scale and Shape Regression,LD Joint Risk-Constrained Pareto
+B14/M01,proposal,B14,Horizontal Bias,LD Directional Recombination
+B14/M02,proposal,B14,Horizontal Bias,LD Bidirectional Recombination
+B14/M03,proposal,B14,Horizontal Bias,LD Marginal Occupancy
+B14/M04,proposal,B14,Horizontal Bias,LD Area Exchange
+B14/M05,proposal,B14,Horizontal Bias,LD Adaptive Area Exchange
+B14/M06,proposal,B14,Horizontal Bias,LD Calibrated Gain
+B14/M07,proposal,B14,Horizontal Bias,LD Distributionally Robust
+B14/M08,proposal,B14,Horizontal Bias,LD Directional Mixture of Experts
+B14/M09,proposal,B14,Horizontal Bias,LD Sequential Boundary
+B14/M10,proposal,B14,Horizontal Bias,LD Joint Risk-Constrained Pareto
+B15/M01,proposal,B15,Vertical Bias,LD Directional Recombination
+B15/M02,proposal,B15,Vertical Bias,LD Bidirectional Recombination
+B15/M03,proposal,B15,Vertical Bias,LD Marginal Occupancy
+B15/M04,proposal,B15,Vertical Bias,LD Area Exchange
+B15/M05,proposal,B15,Vertical Bias,LD Adaptive Area Exchange
+B15/M06,proposal,B15,Vertical Bias,LD Calibrated Gain
+B15/M07,proposal,B15,Vertical Bias,LD Distributionally Robust
+B15/M08,proposal,B15,Vertical Bias,LD Directional Mixture of Experts
+B15/M09,proposal,B15,Vertical Bias,LD Sequential Boundary
+B15/M10,proposal,B15,Vertical Bias,LD Joint Risk-Constrained Pareto
+B16/M01,proposal,B16,Random Bias,LD Directional Recombination
+B16/M02,proposal,B16,Random Bias,LD Bidirectional Recombination
+B16/M03,proposal,B16,Random Bias,LD Marginal Occupancy
+B16/M04,proposal,B16,Random Bias,LD Area Exchange
+B16/M05,proposal,B16,Random Bias,LD Adaptive Area Exchange
+B16/M06,proposal,B16,Random Bias,LD Calibrated Gain
+B16/M07,proposal,B16,Random Bias,LD Distributionally Robust
+B16/M08,proposal,B16,Random Bias,LD Directional Mixture of Experts
+B16/M09,proposal,B16,Random Bias,LD Sequential Boundary
+B16/M10,proposal,B16,Random Bias,LD Joint Risk-Constrained Pareto
+B17/M01,proposal,B17,Candidate Score Regression,LD Directional Recombination
+B17/M02,proposal,B17,Candidate Score Regression,LD Bidirectional Recombination
+B17/M03,proposal,B17,Candidate Score Regression,LD Marginal Occupancy
+B17/M04,proposal,B17,Candidate Score Regression,LD Area Exchange
+B17/M05,proposal,B17,Candidate Score Regression,LD Adaptive Area Exchange
+B17/M06,proposal,B17,Candidate Score Regression,LD Calibrated Gain
+B17/M07,proposal,B17,Candidate Score Regression,LD Distributionally Robust
+B17/M08,proposal,B17,Candidate Score Regression,LD Directional Mixture of Experts
+B17/M09,proposal,B17,Candidate Score Regression,LD Sequential Boundary
+B17/M10,proposal,B17,Candidate Score Regression,LD Joint Risk-Constrained Pareto
+B18/M01,proposal,B18,Candidate Geometry Regression,LD Directional Recombination
+B18/M02,proposal,B18,Candidate Geometry Regression,LD Bidirectional Recombination
+B18/M03,proposal,B18,Candidate Geometry Regression,LD Marginal Occupancy
+B18/M04,proposal,B18,Candidate Geometry Regression,LD Area Exchange
+B18/M05,proposal,B18,Candidate Geometry Regression,LD Adaptive Area Exchange
+B18/M06,proposal,B18,Candidate Geometry Regression,LD Calibrated Gain
+B18/M07,proposal,B18,Candidate Geometry Regression,LD Distributionally Robust
+B18/M08,proposal,B18,Candidate Geometry Regression,LD Directional Mixture of Experts
+B18/M09,proposal,B18,Candidate Geometry Regression,LD Sequential Boundary
+B18/M10,proposal,B18,Candidate Geometry Regression,LD Joint Risk-Constrained Pareto
+B19/M01,proposal,B19,Shuffled Pair Regression,LD Directional Recombination
+B19/M02,proposal,B19,Shuffled Pair Regression,LD Bidirectional Recombination
+B19/M03,proposal,B19,Shuffled Pair Regression,LD Marginal Occupancy
+B19/M04,proposal,B19,Shuffled Pair Regression,LD Area Exchange
+B19/M05,proposal,B19,Shuffled Pair Regression,LD Adaptive Area Exchange
+B19/M06,proposal,B19,Shuffled Pair Regression,LD Calibrated Gain
+B19/M07,proposal,B19,Shuffled Pair Regression,LD Distributionally Robust
+B19/M08,proposal,B19,Shuffled Pair Regression,LD Directional Mixture of Experts
+B19/M09,proposal,B19,Shuffled Pair Regression,LD Sequential Boundary
+B19/M10,proposal,B19,Shuffled Pair Regression,LD Joint Risk-Constrained Pareto
+B20/M01,proposal,B20,Geometric Core,LD Directional Recombination
+B20/M02,proposal,B20,Geometric Core,LD Bidirectional Recombination
+B20/M03,proposal,B20,Geometric Core,LD Marginal Occupancy
+B20/M04,proposal,B20,Geometric Core,LD Area Exchange
+B20/M05,proposal,B20,Geometric Core,LD Adaptive Area Exchange
+B20/M06,proposal,B20,Geometric Core,LD Calibrated Gain
+B20/M07,proposal,B20,Geometric Core,LD Distributionally Robust
+B20/M08,proposal,B20,Geometric Core,LD Directional Mixture of Experts
+B20/M09,proposal,B20,Geometric Core,LD Sequential Boundary
+B20/M10,proposal,B20,Geometric Core,LD Joint Risk-Constrained Pareto
+B21/M01,proposal,B21,Global Tail Quantile,LD Directional Recombination
+B21/M02,proposal,B21,Global Tail Quantile,LD Bidirectional Recombination
+B21/M03,proposal,B21,Global Tail Quantile,LD Marginal Occupancy
+B21/M04,proposal,B21,Global Tail Quantile,LD Area Exchange
+B21/M05,proposal,B21,Global Tail Quantile,LD Adaptive Area Exchange
+B21/M06,proposal,B21,Global Tail Quantile,LD Calibrated Gain
+B21/M07,proposal,B21,Global Tail Quantile,LD Distributionally Robust
+B21/M08,proposal,B21,Global Tail Quantile,LD Directional Mixture of Experts
+B21/M09,proposal,B21,Global Tail Quantile,LD Sequential Boundary
+B21/M10,proposal,B21,Global Tail Quantile,LD Joint Risk-Constrained Pareto
+B3/M01,proposal,B3,Candidate Envelope + Margin,LD Directional Recombination
+B3/M02,proposal,B3,Candidate Envelope + Margin,LD Bidirectional Recombination
+B3/M03,proposal,B3,Candidate Envelope + Margin,LD Marginal Occupancy
+B3/M04,proposal,B3,Candidate Envelope + Margin,LD Area Exchange
+B3/M05,proposal,B3,Candidate Envelope + Margin,LD Adaptive Area Exchange
+B3/M06,proposal,B3,Candidate Envelope + Margin,LD Calibrated Gain
+B3/M07,proposal,B3,Candidate Envelope + Margin,LD Distributionally Robust
+B3/M08,proposal,B3,Candidate Envelope + Margin,LD Directional Mixture of Experts
+B3/M09,proposal,B3,Candidate Envelope + Margin,LD Sequential Boundary
+B3/M10,proposal,B3,Candidate Envelope + Margin,LD Joint Risk-Constrained Pareto
+B3_grid/M01,proposal,B3_grid,Envelope Margin Search,LD Directional Recombination
+B3_grid/M02,proposal,B3_grid,Envelope Margin Search,LD Bidirectional Recombination
+B3_grid/M03,proposal,B3_grid,Envelope Margin Search,LD Marginal Occupancy
+B3_grid/M04,proposal,B3_grid,Envelope Margin Search,LD Area Exchange
+B3_grid/M05,proposal,B3_grid,Envelope Margin Search,LD Adaptive Area Exchange
+B3_grid/M06,proposal,B3_grid,Envelope Margin Search,LD Calibrated Gain
+B3_grid/M07,proposal,B3_grid,Envelope Margin Search,LD Distributionally Robust
+B3_grid/M08,proposal,B3_grid,Envelope Margin Search,LD Directional Mixture of Experts
+B3_grid/M09,proposal,B3_grid,Envelope Margin Search,LD Sequential Boundary
+B3_grid/M10,proposal,B3_grid,Envelope Margin Search,LD Joint Risk-Constrained Pareto
+B5/M01,proposal,B5,Baseline KNN,LD Directional Recombination
+B5/M02,proposal,B5,Baseline KNN,LD Bidirectional Recombination
+B5/M03,proposal,B5,Baseline KNN,LD Marginal Occupancy
+B5/M04,proposal,B5,Baseline KNN,LD Area Exchange
+B5/M05,proposal,B5,Baseline KNN,LD Adaptive Area Exchange
+B5/M06,proposal,B5,Baseline KNN,LD Calibrated Gain
+B5/M07,proposal,B5,Baseline KNN,LD Distributionally Robust
+B5/M08,proposal,B5,Baseline KNN,LD Directional Mixture of Experts
+B5/M09,proposal,B5,Baseline KNN,LD Sequential Boundary
+B5/M10,proposal,B5,Baseline KNN,LD Joint Risk-Constrained Pareto
+B7/M01,proposal,B7,Candidate KNN,LD Directional Recombination
+B7/M02,proposal,B7,Candidate KNN,LD Bidirectional Recombination
+B7/M03,proposal,B7,Candidate KNN,LD Marginal Occupancy
+B7/M04,proposal,B7,Candidate KNN,LD Area Exchange
+B7/M05,proposal,B7,Candidate KNN,LD Adaptive Area Exchange
+B7/M06,proposal,B7,Candidate KNN,LD Calibrated Gain
+B7/M07,proposal,B7,Candidate KNN,LD Distributionally Robust
+B7/M08,proposal,B7,Candidate KNN,LD Directional Mixture of Experts
+B7/M09,proposal,B7,Candidate KNN,LD Sequential Boundary
+B7/M10,proposal,B7,Candidate KNN,LD Joint Risk-Constrained Pareto
+C13/M01,proposal,C13,LI Frontier,LD Directional Recombination
+C13/M02,proposal,C13,LI Frontier,LD Bidirectional Recombination
+C13/M03,proposal,C13,LI Frontier,LD Marginal Occupancy
+C13/M04,proposal,C13,LI Frontier,LD Area Exchange
+C13/M05,proposal,C13,LI Frontier,LD Adaptive Area Exchange
+C13/M06,proposal,C13,LI Frontier,LD Calibrated Gain
+C13/M07,proposal,C13,LI Frontier,LD Distributionally Robust
+C13/M08,proposal,C13,LI Frontier,LD Directional Mixture of Experts
+C13/M09,proposal,C13,LI Frontier,LD Sequential Boundary
+C13/M10,proposal,C13,LI Frontier,LD Joint Risk-Constrained Pareto
+CandidateReallocation/M01,proposal,CandidateReallocation,LI Candidate Reallocation,LD Directional Recombination
+CandidateReallocation/M02,proposal,CandidateReallocation,LI Candidate Reallocation,LD Bidirectional Recombination
+CandidateReallocation/M03,proposal,CandidateReallocation,LI Candidate Reallocation,LD Marginal Occupancy
+CandidateReallocation/M04,proposal,CandidateReallocation,LI Candidate Reallocation,LD Area Exchange
+CandidateReallocation/M05,proposal,CandidateReallocation,LI Candidate Reallocation,LD Adaptive Area Exchange
+CandidateReallocation/M06,proposal,CandidateReallocation,LI Candidate Reallocation,LD Calibrated Gain
+CandidateReallocation/M07,proposal,CandidateReallocation,LI Candidate Reallocation,LD Distributionally Robust
+CandidateReallocation/M08,proposal,CandidateReallocation,LI Candidate Reallocation,LD Directional Mixture of Experts
+CandidateReallocation/M09,proposal,CandidateReallocation,LI Candidate Reallocation,LD Sequential Boundary
+CandidateReallocation/M10,proposal,CandidateReallocation,LI Candidate Reallocation,LD Joint Risk-Constrained Pareto
+CompetitiveFusion/M01,proposal,CompetitiveFusion,LI Competitive Fusion,LD Directional Recombination
+CompetitiveFusion/M02,proposal,CompetitiveFusion,LI Competitive Fusion,LD Bidirectional Recombination
+CompetitiveFusion/M03,proposal,CompetitiveFusion,LI Competitive Fusion,LD Marginal Occupancy
+CompetitiveFusion/M04,proposal,CompetitiveFusion,LI Competitive Fusion,LD Area Exchange
+CompetitiveFusion/M05,proposal,CompetitiveFusion,LI Competitive Fusion,LD Adaptive Area Exchange
+CompetitiveFusion/M06,proposal,CompetitiveFusion,LI Competitive Fusion,LD Calibrated Gain
+CompetitiveFusion/M07,proposal,CompetitiveFusion,LI Competitive Fusion,LD Distributionally Robust
+CompetitiveFusion/M08,proposal,CompetitiveFusion,LI Competitive Fusion,LD Directional Mixture of Experts
+CompetitiveFusion/M09,proposal,CompetitiveFusion,LI Competitive Fusion,LD Sequential Boundary
+CompetitiveFusion/M10,proposal,CompetitiveFusion,LI Competitive Fusion,LD Joint Risk-Constrained Pareto
+CompetitiveJoint/M01,proposal,CompetitiveJoint,LI Competitive Joint,LD Directional Recombination
+CompetitiveJoint/M02,proposal,CompetitiveJoint,LI Competitive Joint,LD Bidirectional Recombination
+CompetitiveJoint/M03,proposal,CompetitiveJoint,LI Competitive Joint,LD Marginal Occupancy
+CompetitiveJoint/M04,proposal,CompetitiveJoint,LI Competitive Joint,LD Area Exchange
+CompetitiveJoint/M05,proposal,CompetitiveJoint,LI Competitive Joint,LD Adaptive Area Exchange
+CompetitiveJoint/M06,proposal,CompetitiveJoint,LI Competitive Joint,LD Calibrated Gain
+CompetitiveJoint/M07,proposal,CompetitiveJoint,LI Competitive Joint,LD Distributionally Robust
+CompetitiveJoint/M08,proposal,CompetitiveJoint,LI Competitive Joint,LD Directional Mixture of Experts
+CompetitiveJoint/M09,proposal,CompetitiveJoint,LI Competitive Joint,LD Sequential Boundary
+CompetitiveJoint/M10,proposal,CompetitiveJoint,LI Competitive Joint,LD Joint Risk-Constrained Pareto
+Consensus/M01,proposal,Consensus,LI Consensus,LD Directional Recombination
+Consensus/M02,proposal,Consensus,LI Consensus,LD Bidirectional Recombination
+Consensus/M03,proposal,Consensus,LI Consensus,LD Marginal Occupancy
+Consensus/M04,proposal,Consensus,LI Consensus,LD Area Exchange
+Consensus/M05,proposal,Consensus,LI Consensus,LD Adaptive Area Exchange
+Consensus/M06,proposal,Consensus,LI Consensus,LD Calibrated Gain
+Consensus/M07,proposal,Consensus,LI Consensus,LD Distributionally Robust
+Consensus/M08,proposal,Consensus,LI Consensus,LD Directional Mixture of Experts
+Consensus/M09,proposal,Consensus,LI Consensus,LD Sequential Boundary
+Consensus/M10,proposal,Consensus,LI Consensus,LD Joint Risk-Constrained Pareto
+ConsensusReallocation/M01,proposal,ConsensusReallocation,LI Consensus Reallocation,LD Directional Recombination
+ConsensusReallocation/M02,proposal,ConsensusReallocation,LI Consensus Reallocation,LD Bidirectional Recombination
+ConsensusReallocation/M03,proposal,ConsensusReallocation,LI Consensus Reallocation,LD Marginal Occupancy
+ConsensusReallocation/M04,proposal,ConsensusReallocation,LI Consensus Reallocation,LD Area Exchange
+ConsensusReallocation/M05,proposal,ConsensusReallocation,LI Consensus Reallocation,LD Adaptive Area Exchange
+ConsensusReallocation/M06,proposal,ConsensusReallocation,LI Consensus Reallocation,LD Calibrated Gain
+ConsensusReallocation/M07,proposal,ConsensusReallocation,LI Consensus Reallocation,LD Distributionally Robust
+ConsensusReallocation/M08,proposal,ConsensusReallocation,LI Consensus Reallocation,LD Directional Mixture of Experts
+ConsensusReallocation/M09,proposal,ConsensusReallocation,LI Consensus Reallocation,LD Sequential Boundary
+ConsensusReallocation/M10,proposal,ConsensusReallocation,LI Consensus Reallocation,LD Joint Risk-Constrained Pareto
+ConsensusRepair/M01,proposal,ConsensusRepair,LI Consensus Repair,LD Directional Recombination
+ConsensusRepair/M02,proposal,ConsensusRepair,LI Consensus Repair,LD Bidirectional Recombination
+ConsensusRepair/M03,proposal,ConsensusRepair,LI Consensus Repair,LD Marginal Occupancy
+ConsensusRepair/M04,proposal,ConsensusRepair,LI Consensus Repair,LD Area Exchange
+ConsensusRepair/M05,proposal,ConsensusRepair,LI Consensus Repair,LD Adaptive Area Exchange
+ConsensusRepair/M06,proposal,ConsensusRepair,LI Consensus Repair,LD Calibrated Gain
+ConsensusRepair/M07,proposal,ConsensusRepair,LI Consensus Repair,LD Distributionally Robust
+ConsensusRepair/M08,proposal,ConsensusRepair,LI Consensus Repair,LD Directional Mixture of Experts
+ConsensusRepair/M09,proposal,ConsensusRepair,LI Consensus Repair,LD Sequential Boundary
+ConsensusRepair/M10,proposal,ConsensusRepair,LI Consensus Repair,LD Joint Risk-Constrained Pareto
+ConstrainedJoint/M01,proposal,ConstrainedJoint,LI Constrained Joint,LD Directional Recombination
+ConstrainedJoint/M02,proposal,ConstrainedJoint,LI Constrained Joint,LD Bidirectional Recombination
+ConstrainedJoint/M03,proposal,ConstrainedJoint,LI Constrained Joint,LD Marginal Occupancy
+ConstrainedJoint/M04,proposal,ConstrainedJoint,LI Constrained Joint,LD Area Exchange
+ConstrainedJoint/M05,proposal,ConstrainedJoint,LI Constrained Joint,LD Adaptive Area Exchange
+ConstrainedJoint/M06,proposal,ConstrainedJoint,LI Constrained Joint,LD Calibrated Gain
+ConstrainedJoint/M07,proposal,ConstrainedJoint,LI Constrained Joint,LD Distributionally Robust
+ConstrainedJoint/M08,proposal,ConstrainedJoint,LI Constrained Joint,LD Directional Mixture of Experts
+ConstrainedJoint/M09,proposal,ConstrainedJoint,LI Constrained Joint,LD Sequential Boundary
+ConstrainedJoint/M10,proposal,ConstrainedJoint,LI Constrained Joint,LD Joint Risk-Constrained Pareto
+D13/M01,proposal,D13,LI Joint,LD Directional Recombination
+D13/M02,proposal,D13,LI Joint,LD Bidirectional Recombination
+D13/M03,proposal,D13,LI Joint,LD Marginal Occupancy
+D13/M04,proposal,D13,LI Joint,LD Area Exchange
+D13/M05,proposal,D13,LI Joint,LD Adaptive Area Exchange
+D13/M06,proposal,D13,LI Joint,LD Calibrated Gain
+D13/M07,proposal,D13,LI Joint,LD Distributionally Robust
+D13/M08,proposal,D13,LI Joint,LD Directional Mixture of Experts
+D13/M09,proposal,D13,LI Joint,LD Sequential Boundary
+D13/M10,proposal,D13,LI Joint,LD Joint Risk-Constrained Pareto
+DualRisk/M01,proposal,DualRisk,LI Dual Risk,LD Directional Recombination
+DualRisk/M02,proposal,DualRisk,LI Dual Risk,LD Bidirectional Recombination
+DualRisk/M03,proposal,DualRisk,LI Dual Risk,LD Marginal Occupancy
+DualRisk/M04,proposal,DualRisk,LI Dual Risk,LD Area Exchange
+DualRisk/M05,proposal,DualRisk,LI Dual Risk,LD Adaptive Area Exchange
+DualRisk/M06,proposal,DualRisk,LI Dual Risk,LD Calibrated Gain
+DualRisk/M07,proposal,DualRisk,LI Dual Risk,LD Distributionally Robust
+DualRisk/M08,proposal,DualRisk,LI Dual Risk,LD Directional Mixture of Experts
+DualRisk/M09,proposal,DualRisk,LI Dual Risk,LD Sequential Boundary
+DualRisk/M10,proposal,DualRisk,LI Dual Risk,LD Joint Risk-Constrained Pareto
+EfficientFusion/M01,proposal,EfficientFusion,LI Efficient Fusion,LD Directional Recombination
+EfficientFusion/M02,proposal,EfficientFusion,LI Efficient Fusion,LD Bidirectional Recombination
+EfficientFusion/M03,proposal,EfficientFusion,LI Efficient Fusion,LD Marginal Occupancy
+EfficientFusion/M04,proposal,EfficientFusion,LI Efficient Fusion,LD Area Exchange
+EfficientFusion/M05,proposal,EfficientFusion,LI Efficient Fusion,LD Adaptive Area Exchange
+EfficientFusion/M06,proposal,EfficientFusion,LI Efficient Fusion,LD Calibrated Gain
+EfficientFusion/M07,proposal,EfficientFusion,LI Efficient Fusion,LD Distributionally Robust
+EfficientFusion/M08,proposal,EfficientFusion,LI Efficient Fusion,LD Directional Mixture of Experts
+EfficientFusion/M09,proposal,EfficientFusion,LI Efficient Fusion,LD Sequential Boundary
+EfficientFusion/M10,proposal,EfficientFusion,LI Efficient Fusion,LD Joint Risk-Constrained Pareto
+EnvelopeJoint/M01,proposal,EnvelopeJoint,Candidate Envelope + Joint Optimization,LD Directional Recombination
+EnvelopeJoint/M02,proposal,EnvelopeJoint,Candidate Envelope + Joint Optimization,LD Bidirectional Recombination
+EnvelopeJoint/M03,proposal,EnvelopeJoint,Candidate Envelope + Joint Optimization,LD Marginal Occupancy
+EnvelopeJoint/M04,proposal,EnvelopeJoint,Candidate Envelope + Joint Optimization,LD Area Exchange
+EnvelopeJoint/M05,proposal,EnvelopeJoint,Candidate Envelope + Joint Optimization,LD Adaptive Area Exchange
+EnvelopeJoint/M06,proposal,EnvelopeJoint,Candidate Envelope + Joint Optimization,LD Calibrated Gain
+EnvelopeJoint/M07,proposal,EnvelopeJoint,Candidate Envelope + Joint Optimization,LD Distributionally Robust
+EnvelopeJoint/M08,proposal,EnvelopeJoint,Candidate Envelope + Joint Optimization,LD Directional Mixture of Experts
+EnvelopeJoint/M09,proposal,EnvelopeJoint,Candidate Envelope + Joint Optimization,LD Sequential Boundary
+EnvelopeJoint/M10,proposal,EnvelopeJoint,Candidate Envelope + Joint Optimization,LD Joint Risk-Constrained Pareto
+ExtraTreesJoint/M01,proposal,ExtraTreesJoint,ExtraTrees + Joint Optimization,LD Directional Recombination
+ExtraTreesJoint/M02,proposal,ExtraTreesJoint,ExtraTrees + Joint Optimization,LD Bidirectional Recombination
+ExtraTreesJoint/M03,proposal,ExtraTreesJoint,ExtraTrees + Joint Optimization,LD Marginal Occupancy
+ExtraTreesJoint/M04,proposal,ExtraTreesJoint,ExtraTrees + Joint Optimization,LD Area Exchange
+ExtraTreesJoint/M05,proposal,ExtraTreesJoint,ExtraTrees + Joint Optimization,LD Adaptive Area Exchange
+ExtraTreesJoint/M06,proposal,ExtraTreesJoint,ExtraTrees + Joint Optimization,LD Calibrated Gain
+ExtraTreesJoint/M07,proposal,ExtraTreesJoint,ExtraTrees + Joint Optimization,LD Distributionally Robust
+ExtraTreesJoint/M08,proposal,ExtraTreesJoint,ExtraTrees + Joint Optimization,LD Directional Mixture of Experts
+ExtraTreesJoint/M09,proposal,ExtraTreesJoint,ExtraTrees + Joint Optimization,LD Sequential Boundary
+ExtraTreesJoint/M10,proposal,ExtraTreesJoint,ExtraTrees + Joint Optimization,LD Joint Risk-Constrained Pareto
+Fusion/M01,proposal,Fusion,LI Fusion,LD Directional Recombination
+Fusion/M02,proposal,Fusion,LI Fusion,LD Bidirectional Recombination
+Fusion/M03,proposal,Fusion,LI Fusion,LD Marginal Occupancy
+Fusion/M04,proposal,Fusion,LI Fusion,LD Area Exchange
+Fusion/M05,proposal,Fusion,LI Fusion,LD Adaptive Area Exchange
+Fusion/M06,proposal,Fusion,LI Fusion,LD Calibrated Gain
+Fusion/M07,proposal,Fusion,LI Fusion,LD Distributionally Robust
+Fusion/M08,proposal,Fusion,LI Fusion,LD Directional Mixture of Experts
+Fusion/M09,proposal,Fusion,LI Fusion,LD Sequential Boundary
+Fusion/M10,proposal,Fusion,LI Fusion,LD Joint Risk-Constrained Pareto
+Hfix/M01,proposal,Hfix,Horizontal Expansion,LD Directional Recombination
+Hfix/M02,proposal,Hfix,Horizontal Expansion,LD Bidirectional Recombination
+Hfix/M03,proposal,Hfix,Horizontal Expansion,LD Marginal Occupancy
+Hfix/M04,proposal,Hfix,Horizontal Expansion,LD Area Exchange
+Hfix/M05,proposal,Hfix,Horizontal Expansion,LD Adaptive Area Exchange
+Hfix/M06,proposal,Hfix,Horizontal Expansion,LD Calibrated Gain
+Hfix/M07,proposal,Hfix,Horizontal Expansion,LD Distributionally Robust
+Hfix/M08,proposal,Hfix,Horizontal Expansion,LD Directional Mixture of Experts
+Hfix/M09,proposal,Hfix,Horizontal Expansion,LD Sequential Boundary
+Hfix/M10,proposal,Hfix,Horizontal Expansion,LD Joint Risk-Constrained Pareto
+HorizontalAdaptive/M01,proposal,HorizontalAdaptive,Horizontal Adaptive Expansion,LD Directional Recombination
+HorizontalAdaptive/M02,proposal,HorizontalAdaptive,Horizontal Adaptive Expansion,LD Bidirectional Recombination
+HorizontalAdaptive/M03,proposal,HorizontalAdaptive,Horizontal Adaptive Expansion,LD Marginal Occupancy
+HorizontalAdaptive/M04,proposal,HorizontalAdaptive,Horizontal Adaptive Expansion,LD Area Exchange
+HorizontalAdaptive/M05,proposal,HorizontalAdaptive,Horizontal Adaptive Expansion,LD Adaptive Area Exchange
+HorizontalAdaptive/M06,proposal,HorizontalAdaptive,Horizontal Adaptive Expansion,LD Calibrated Gain
+HorizontalAdaptive/M07,proposal,HorizontalAdaptive,Horizontal Adaptive Expansion,LD Distributionally Robust
+HorizontalAdaptive/M08,proposal,HorizontalAdaptive,Horizontal Adaptive Expansion,LD Directional Mixture of Experts
+HorizontalAdaptive/M09,proposal,HorizontalAdaptive,Horizontal Adaptive Expansion,LD Sequential Boundary
+HorizontalAdaptive/M10,proposal,HorizontalAdaptive,Horizontal Adaptive Expansion,LD Joint Risk-Constrained Pareto
+I13/M01,proposal,I13,LI Hybrid,LD Directional Recombination
+I13/M02,proposal,I13,LI Hybrid,LD Bidirectional Recombination
+I13/M03,proposal,I13,LI Hybrid,LD Marginal Occupancy
+I13/M04,proposal,I13,LI Hybrid,LD Area Exchange
+I13/M05,proposal,I13,LI Hybrid,LD Adaptive Area Exchange
+I13/M06,proposal,I13,LI Hybrid,LD Calibrated Gain
+I13/M07,proposal,I13,LI Hybrid,LD Distributionally Robust
+I13/M08,proposal,I13,LI Hybrid,LD Directional Mixture of Experts
+I13/M09,proposal,I13,LI Hybrid,LD Sequential Boundary
+I13/M10,proposal,I13,LI Hybrid,LD Joint Risk-Constrained Pareto
+Joint/M01,proposal,Joint,Full Feature Regression,LD Directional Recombination
+Joint/M02,proposal,Joint,Full Feature Regression,LD Bidirectional Recombination
+Joint/M03,proposal,Joint,Full Feature Regression,LD Marginal Occupancy
+Joint/M04,proposal,Joint,Full Feature Regression,LD Area Exchange
+Joint/M05,proposal,Joint,Full Feature Regression,LD Adaptive Area Exchange
+Joint/M06,proposal,Joint,Full Feature Regression,LD Calibrated Gain
+Joint/M07,proposal,Joint,Full Feature Regression,LD Distributionally Robust
+Joint/M08,proposal,Joint,Full Feature Regression,LD Directional Mixture of Experts
+Joint/M09,proposal,Joint,Full Feature Regression,LD Sequential Boundary
+Joint/M10,proposal,Joint,Full Feature Regression,LD Joint Risk-Constrained Pareto
+JointFrontier/M01,proposal,JointFrontier,LI Joint Frontier,LD Directional Recombination
+JointFrontier/M02,proposal,JointFrontier,LI Joint Frontier,LD Bidirectional Recombination
+JointFrontier/M03,proposal,JointFrontier,LI Joint Frontier,LD Marginal Occupancy
+JointFrontier/M04,proposal,JointFrontier,LI Joint Frontier,LD Area Exchange
+JointFrontier/M05,proposal,JointFrontier,LI Joint Frontier,LD Adaptive Area Exchange
+JointFrontier/M06,proposal,JointFrontier,LI Joint Frontier,LD Calibrated Gain
+JointFrontier/M07,proposal,JointFrontier,LI Joint Frontier,LD Distributionally Robust
+JointFrontier/M08,proposal,JointFrontier,LI Joint Frontier,LD Directional Mixture of Experts
+JointFrontier/M09,proposal,JointFrontier,LI Joint Frontier,LD Sequential Boundary
+JointFrontier/M10,proposal,JointFrontier,LI Joint Frontier,LD Joint Risk-Constrained Pareto
+LI10/M01,proposal,LI10,LI v1.0,LD Directional Recombination
+LI10/M02,proposal,LI10,LI v1.0,LD Bidirectional Recombination
+LI10/M03,proposal,LI10,LI v1.0,LD Marginal Occupancy
+LI10/M04,proposal,LI10,LI v1.0,LD Area Exchange
+LI10/M05,proposal,LI10,LI v1.0,LD Adaptive Area Exchange
+LI10/M06,proposal,LI10,LI v1.0,LD Calibrated Gain
+LI10/M07,proposal,LI10,LI v1.0,LD Distributionally Robust
+LI10/M08,proposal,LI10,LI v1.0,LD Directional Mixture of Experts
+LI10/M09,proposal,LI10,LI v1.0,LD Sequential Boundary
+LI10/M10,proposal,LI10,LI v1.0,LD Joint Risk-Constrained Pareto
+LIrank/M01,proposal,LIrank,LIrank,LD Directional Recombination
+LIrank/M02,proposal,LIrank,LIrank,LD Bidirectional Recombination
+LIrank/M03,proposal,LIrank,LIrank,LD Marginal Occupancy
+LIrank/M04,proposal,LIrank,LIrank,LD Area Exchange
+LIrank/M05,proposal,LIrank,LIrank,LD Adaptive Area Exchange
+LIrank/M06,proposal,LIrank,LIrank,LD Calibrated Gain
+LIrank/M07,proposal,LIrank,LIrank,LD Distributionally Robust
+LIrank/M08,proposal,LIrank,LIrank,LD Directional Mixture of Experts
+LIrank/M09,proposal,LIrank,LIrank,LD Sequential Boundary
+LIrank/M10,proposal,LIrank,LIrank,LD Joint Risk-Constrained Pareto
+LIrankAdaptive/M01,proposal,LIrankAdaptive,LIrank + Adaptive Distance,LD Directional Recombination
+LIrankAdaptive/M02,proposal,LIrankAdaptive,LIrank + Adaptive Distance,LD Bidirectional Recombination
+LIrankAdaptive/M03,proposal,LIrankAdaptive,LIrank + Adaptive Distance,LD Marginal Occupancy
+LIrankAdaptive/M04,proposal,LIrankAdaptive,LIrank + Adaptive Distance,LD Area Exchange
+LIrankAdaptive/M05,proposal,LIrankAdaptive,LIrank + Adaptive Distance,LD Adaptive Area Exchange
+LIrankAdaptive/M06,proposal,LIrankAdaptive,LIrank + Adaptive Distance,LD Calibrated Gain
+LIrankAdaptive/M07,proposal,LIrankAdaptive,LIrank + Adaptive Distance,LD Distributionally Robust
+LIrankAdaptive/M08,proposal,LIrankAdaptive,LIrank + Adaptive Distance,LD Directional Mixture of Experts
+LIrankAdaptive/M09,proposal,LIrankAdaptive,LIrank + Adaptive Distance,LD Sequential Boundary
+LIrankAdaptive/M10,proposal,LIrankAdaptive,LIrank + Adaptive Distance,LD Joint Risk-Constrained Pareto
+M0/M01,proposal,M0,LI Minimum Expansion,LD Directional Recombination
+M0/M02,proposal,M0,LI Minimum Expansion,LD Bidirectional Recombination
+M0/M03,proposal,M0,LI Minimum Expansion,LD Marginal Occupancy
+M0/M04,proposal,M0,LI Minimum Expansion,LD Area Exchange
+M0/M05,proposal,M0,LI Minimum Expansion,LD Adaptive Area Exchange
+M0/M06,proposal,M0,LI Minimum Expansion,LD Calibrated Gain
+M0/M07,proposal,M0,LI Minimum Expansion,LD Distributionally Robust
+M0/M08,proposal,M0,LI Minimum Expansion,LD Directional Mixture of Experts
+M0/M09,proposal,M0,LI Minimum Expansion,LD Sequential Boundary
+M0/M10,proposal,M0,LI Minimum Expansion,LD Joint Risk-Constrained Pareto
+M0_grid/M01,proposal,M0_grid,Minimum Expansion Search,LD Directional Recombination
+M0_grid/M02,proposal,M0_grid,Minimum Expansion Search,LD Bidirectional Recombination
+M0_grid/M03,proposal,M0_grid,Minimum Expansion Search,LD Marginal Occupancy
+M0_grid/M04,proposal,M0_grid,Minimum Expansion Search,LD Area Exchange
+M0_grid/M05,proposal,M0_grid,Minimum Expansion Search,LD Adaptive Area Exchange
+M0_grid/M06,proposal,M0_grid,Minimum Expansion Search,LD Calibrated Gain
+M0_grid/M07,proposal,M0_grid,Minimum Expansion Search,LD Distributionally Robust
+M0_grid/M08,proposal,M0_grid,Minimum Expansion Search,LD Directional Mixture of Experts
+M0_grid/M09,proposal,M0_grid,Minimum Expansion Search,LD Sequential Boundary
+M0_grid/M10,proposal,M0_grid,Minimum Expansion Search,LD Joint Risk-Constrained Pareto
+MaxOnly/M01,proposal,MaxOnly,Frontier Summary Regression,LD Directional Recombination
+MaxOnly/M02,proposal,MaxOnly,Frontier Summary Regression,LD Bidirectional Recombination
+MaxOnly/M03,proposal,MaxOnly,Frontier Summary Regression,LD Marginal Occupancy
+MaxOnly/M04,proposal,MaxOnly,Frontier Summary Regression,LD Area Exchange
+MaxOnly/M05,proposal,MaxOnly,Frontier Summary Regression,LD Adaptive Area Exchange
+MaxOnly/M06,proposal,MaxOnly,Frontier Summary Regression,LD Calibrated Gain
+MaxOnly/M07,proposal,MaxOnly,Frontier Summary Regression,LD Distributionally Robust
+MaxOnly/M08,proposal,MaxOnly,Frontier Summary Regression,LD Directional Mixture of Experts
+MaxOnly/M09,proposal,MaxOnly,Frontier Summary Regression,LD Sequential Boundary
+MaxOnly/M10,proposal,MaxOnly,Frontier Summary Regression,LD Joint Risk-Constrained Pareto
+NoCandidates/M01,proposal,NoCandidates,LI without Candidates,LD Directional Recombination
+NoCandidates/M02,proposal,NoCandidates,LI without Candidates,LD Bidirectional Recombination
+NoCandidates/M03,proposal,NoCandidates,LI without Candidates,LD Marginal Occupancy
+NoCandidates/M04,proposal,NoCandidates,LI without Candidates,LD Area Exchange
+NoCandidates/M05,proposal,NoCandidates,LI without Candidates,LD Adaptive Area Exchange
+NoCandidates/M06,proposal,NoCandidates,LI without Candidates,LD Calibrated Gain
+NoCandidates/M07,proposal,NoCandidates,LI without Candidates,LD Distributionally Robust
+NoCandidates/M08,proposal,NoCandidates,LI without Candidates,LD Directional Mixture of Experts
+NoCandidates/M09,proposal,NoCandidates,LI without Candidates,LD Sequential Boundary
+NoCandidates/M10,proposal,NoCandidates,LI without Candidates,LD Joint Risk-Constrained Pareto
+RandFix/M01,proposal,RandFix,Random Expansion,LD Directional Recombination
+RandFix/M02,proposal,RandFix,Random Expansion,LD Bidirectional Recombination
+RandFix/M03,proposal,RandFix,Random Expansion,LD Marginal Occupancy
+RandFix/M04,proposal,RandFix,Random Expansion,LD Area Exchange
+RandFix/M05,proposal,RandFix,Random Expansion,LD Adaptive Area Exchange
+RandFix/M06,proposal,RandFix,Random Expansion,LD Calibrated Gain
+RandFix/M07,proposal,RandFix,Random Expansion,LD Distributionally Robust
+RandFix/M08,proposal,RandFix,Random Expansion,LD Directional Mixture of Experts
+RandFix/M09,proposal,RandFix,Random Expansion,LD Sequential Boundary
+RandFix/M10,proposal,RandFix,Random Expansion,LD Joint Risk-Constrained Pareto
+RecallReallocation/M01,proposal,RecallReallocation,LI Recall Reallocation,LD Directional Recombination
+RecallReallocation/M02,proposal,RecallReallocation,LI Recall Reallocation,LD Bidirectional Recombination
+RecallReallocation/M03,proposal,RecallReallocation,LI Recall Reallocation,LD Marginal Occupancy
+RecallReallocation/M04,proposal,RecallReallocation,LI Recall Reallocation,LD Area Exchange
+RecallReallocation/M05,proposal,RecallReallocation,LI Recall Reallocation,LD Adaptive Area Exchange
+RecallReallocation/M06,proposal,RecallReallocation,LI Recall Reallocation,LD Calibrated Gain
+RecallReallocation/M07,proposal,RecallReallocation,LI Recall Reallocation,LD Distributionally Robust
+RecallReallocation/M08,proposal,RecallReallocation,LI Recall Reallocation,LD Directional Mixture of Experts
+RecallReallocation/M09,proposal,RecallReallocation,LI Recall Reallocation,LD Sequential Boundary
+RecallReallocation/M10,proposal,RecallReallocation,LI Recall Reallocation,LD Joint Risk-Constrained Pareto
+RiskReallocation/M01,proposal,RiskReallocation,LI Risk Reallocation,LD Directional Recombination
+RiskReallocation/M02,proposal,RiskReallocation,LI Risk Reallocation,LD Bidirectional Recombination
+RiskReallocation/M03,proposal,RiskReallocation,LI Risk Reallocation,LD Marginal Occupancy
+RiskReallocation/M04,proposal,RiskReallocation,LI Risk Reallocation,LD Area Exchange
+RiskReallocation/M05,proposal,RiskReallocation,LI Risk Reallocation,LD Adaptive Area Exchange
+RiskReallocation/M06,proposal,RiskReallocation,LI Risk Reallocation,LD Calibrated Gain
+RiskReallocation/M07,proposal,RiskReallocation,LI Risk Reallocation,LD Distributionally Robust
+RiskReallocation/M08,proposal,RiskReallocation,LI Risk Reallocation,LD Directional Mixture of Experts
+RiskReallocation/M09,proposal,RiskReallocation,LI Risk Reallocation,LD Sequential Boundary
+RiskReallocation/M10,proposal,RiskReallocation,LI Risk Reallocation,LD Joint Risk-Constrained Pareto
+RobustFusion/M01,proposal,RobustFusion,LI Robust Fusion,LD Directional Recombination
+RobustFusion/M02,proposal,RobustFusion,LI Robust Fusion,LD Bidirectional Recombination
+RobustFusion/M03,proposal,RobustFusion,LI Robust Fusion,LD Marginal Occupancy
+RobustFusion/M04,proposal,RobustFusion,LI Robust Fusion,LD Area Exchange
+RobustFusion/M05,proposal,RobustFusion,LI Robust Fusion,LD Adaptive Area Exchange
+RobustFusion/M06,proposal,RobustFusion,LI Robust Fusion,LD Calibrated Gain
+RobustFusion/M07,proposal,RobustFusion,LI Robust Fusion,LD Distributionally Robust
+RobustFusion/M08,proposal,RobustFusion,LI Robust Fusion,LD Directional Mixture of Experts
+RobustFusion/M09,proposal,RobustFusion,LI Robust Fusion,LD Sequential Boundary
+RobustFusion/M10,proposal,RobustFusion,LI Robust Fusion,LD Joint Risk-Constrained Pareto
+RobustReallocation/M01,proposal,RobustReallocation,LI Robust Reallocation,LD Directional Recombination
+RobustReallocation/M02,proposal,RobustReallocation,LI Robust Reallocation,LD Bidirectional Recombination
+RobustReallocation/M03,proposal,RobustReallocation,LI Robust Reallocation,LD Marginal Occupancy
+RobustReallocation/M04,proposal,RobustReallocation,LI Robust Reallocation,LD Area Exchange
+RobustReallocation/M05,proposal,RobustReallocation,LI Robust Reallocation,LD Adaptive Area Exchange
+RobustReallocation/M06,proposal,RobustReallocation,LI Robust Reallocation,LD Calibrated Gain
+RobustReallocation/M07,proposal,RobustReallocation,LI Robust Reallocation,LD Distributionally Robust
+RobustReallocation/M08,proposal,RobustReallocation,LI Robust Reallocation,LD Directional Mixture of Experts
+RobustReallocation/M09,proposal,RobustReallocation,LI Robust Reallocation,LD Sequential Boundary
+RobustReallocation/M10,proposal,RobustReallocation,LI Robust Reallocation,LD Joint Risk-Constrained Pareto
+ShuffledConfidence/M01,proposal,ShuffledConfidence,LI with Shuffled Confidence,LD Directional Recombination
+ShuffledConfidence/M02,proposal,ShuffledConfidence,LI with Shuffled Confidence,LD Bidirectional Recombination
+ShuffledConfidence/M03,proposal,ShuffledConfidence,LI with Shuffled Confidence,LD Marginal Occupancy
+ShuffledConfidence/M04,proposal,ShuffledConfidence,LI with Shuffled Confidence,LD Area Exchange
+ShuffledConfidence/M05,proposal,ShuffledConfidence,LI with Shuffled Confidence,LD Adaptive Area Exchange
+ShuffledConfidence/M06,proposal,ShuffledConfidence,LI with Shuffled Confidence,LD Calibrated Gain
+ShuffledConfidence/M07,proposal,ShuffledConfidence,LI with Shuffled Confidence,LD Distributionally Robust
+ShuffledConfidence/M08,proposal,ShuffledConfidence,LI with Shuffled Confidence,LD Directional Mixture of Experts
+ShuffledConfidence/M09,proposal,ShuffledConfidence,LI with Shuffled Confidence,LD Sequential Boundary
+ShuffledConfidence/M10,proposal,ShuffledConfidence,LI with Shuffled Confidence,LD Joint Risk-Constrained Pareto
+TreeAdaptive/M01,proposal,TreeAdaptive,TreeRank + Adaptive Distance,LD Directional Recombination
+TreeAdaptive/M02,proposal,TreeAdaptive,TreeRank + Adaptive Distance,LD Bidirectional Recombination
+TreeAdaptive/M03,proposal,TreeAdaptive,TreeRank + Adaptive Distance,LD Marginal Occupancy
+TreeAdaptive/M04,proposal,TreeAdaptive,TreeRank + Adaptive Distance,LD Area Exchange
+TreeAdaptive/M05,proposal,TreeAdaptive,TreeRank + Adaptive Distance,LD Adaptive Area Exchange
+TreeAdaptive/M06,proposal,TreeAdaptive,TreeRank + Adaptive Distance,LD Calibrated Gain
+TreeAdaptive/M07,proposal,TreeAdaptive,TreeRank + Adaptive Distance,LD Distributionally Robust
+TreeAdaptive/M08,proposal,TreeAdaptive,TreeRank + Adaptive Distance,LD Directional Mixture of Experts
+TreeAdaptive/M09,proposal,TreeAdaptive,TreeRank + Adaptive Distance,LD Sequential Boundary
+TreeAdaptive/M10,proposal,TreeAdaptive,TreeRank + Adaptive Distance,LD Joint Risk-Constrained Pareto
+TreeRank/M01,proposal,TreeRank,TreeRank,LD Directional Recombination
+TreeRank/M02,proposal,TreeRank,TreeRank,LD Bidirectional Recombination
+TreeRank/M03,proposal,TreeRank,TreeRank,LD Marginal Occupancy
+TreeRank/M04,proposal,TreeRank,TreeRank,LD Area Exchange
+TreeRank/M05,proposal,TreeRank,TreeRank,LD Adaptive Area Exchange
+TreeRank/M06,proposal,TreeRank,TreeRank,LD Calibrated Gain
+TreeRank/M07,proposal,TreeRank,TreeRank,LD Distributionally Robust
+TreeRank/M08,proposal,TreeRank,TreeRank,LD Directional Mixture of Experts
+TreeRank/M09,proposal,TreeRank,TreeRank,LD Sequential Boundary
+TreeRank/M10,proposal,TreeRank,TreeRank,LD Joint Risk-Constrained Pareto
+UniformSafety/M01,proposal,UniformSafety,Uniform Safety Expansion,LD Directional Recombination
+UniformSafety/M02,proposal,UniformSafety,Uniform Safety Expansion,LD Bidirectional Recombination
+UniformSafety/M03,proposal,UniformSafety,Uniform Safety Expansion,LD Marginal Occupancy
+UniformSafety/M04,proposal,UniformSafety,Uniform Safety Expansion,LD Area Exchange
+UniformSafety/M05,proposal,UniformSafety,Uniform Safety Expansion,LD Adaptive Area Exchange
+UniformSafety/M06,proposal,UniformSafety,Uniform Safety Expansion,LD Calibrated Gain
+UniformSafety/M07,proposal,UniformSafety,Uniform Safety Expansion,LD Distributionally Robust
+UniformSafety/M08,proposal,UniformSafety,Uniform Safety Expansion,LD Directional Mixture of Experts
+UniformSafety/M09,proposal,UniformSafety,Uniform Safety Expansion,LD Sequential Boundary
+UniformSafety/M10,proposal,UniformSafety,Uniform Safety Expansion,LD Joint Risk-Constrained Pareto
+V/M01,proposal,V,LI v1.1,LD Directional Recombination
+V/M02,proposal,V,LI v1.1,LD Bidirectional Recombination
+V/M03,proposal,V,LI v1.1,LD Marginal Occupancy
+V/M04,proposal,V,LI v1.1,LD Area Exchange
+V/M05,proposal,V,LI v1.1,LD Adaptive Area Exchange
+V/M06,proposal,V,LI v1.1,LD Calibrated Gain
+V/M07,proposal,V,LI v1.1,LD Distributionally Robust
+V/M08,proposal,V,LI v1.1,LD Directional Mixture of Experts
+V/M09,proposal,V,LI v1.1,LD Sequential Boundary
+V/M10,proposal,V,LI v1.1,LD Joint Risk-Constrained Pareto
+V12/M01,proposal,V12,LI v1.2,LD Directional Recombination
+V12/M02,proposal,V12,LI v1.2,LD Bidirectional Recombination
+V12/M03,proposal,V12,LI v1.2,LD Marginal Occupancy
+V12/M04,proposal,V12,LI v1.2,LD Area Exchange
+V12/M05,proposal,V12,LI v1.2,LD Adaptive Area Exchange
+V12/M06,proposal,V12,LI v1.2,LD Calibrated Gain
+V12/M07,proposal,V12,LI v1.2,LD Distributionally Robust
+V12/M08,proposal,V12,LI v1.2,LD Directional Mixture of Experts
+V12/M09,proposal,V12,LI v1.2,LD Sequential Boundary
+V12/M10,proposal,V12,LI v1.2,LD Joint Risk-Constrained Pareto
+Vfix/M01,proposal,Vfix,Vertical Expansion,LD Directional Recombination
+Vfix/M02,proposal,Vfix,Vertical Expansion,LD Bidirectional Recombination
+Vfix/M03,proposal,Vfix,Vertical Expansion,LD Marginal Occupancy
+Vfix/M04,proposal,Vfix,Vertical Expansion,LD Area Exchange
+Vfix/M05,proposal,Vfix,Vertical Expansion,LD Adaptive Area Exchange
+Vfix/M06,proposal,Vfix,Vertical Expansion,LD Calibrated Gain
+Vfix/M07,proposal,Vfix,Vertical Expansion,LD Distributionally Robust
+Vfix/M08,proposal,Vfix,Vertical Expansion,LD Directional Mixture of Experts
+Vfix/M09,proposal,Vfix,Vertical Expansion,LD Sequential Boundary
+Vfix/M10,proposal,Vfix,Vertical Expansion,LD Joint Risk-Constrained Pareto
+C01,control,ConstrainedJoint,LI Constrained Joint,Best Single Expert
+C02,control,ConstrainedJoint,LI Constrained Joint,Whole Box Gate
+C03,control,ConstrainedJoint,LI Constrained Joint,Equal Coordinate Mean
+C04,control,ConstrainedJoint,LI Constrained Joint,Directional Median
+C05,control,ConstrainedJoint,LI Constrained Joint,Direct Signed Regression
+C06,control,ConstrainedJoint,LI Constrained Joint,Original Plus Residual
+C07,control,ConstrainedJoint,LI Constrained Joint,Fixed Area Translation
+C08,control,ConstrainedJoint,LI Constrained Joint,Fixed Area Shape
+C09,control,ConstrainedJoint,LI Constrained Joint,Uncalibrated Search
+C10,control,ConstrainedJoint,LI Constrained Joint,Risk Neutral Pareto

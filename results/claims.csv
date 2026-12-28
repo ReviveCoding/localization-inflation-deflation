@@ -1,0 +1,11 @@
+id,route,contrast,endpoints,rule,family_alpha,family_size,draws
+H1_D_base2,D,base2,6,same_locked_LI_LD_all_endpoints,0.04,10,999999
+H1_D_base3,D,base3,9,same_locked_LI_LD_all_endpoints,0.04,10,999999
+H1_D_fair6,D,fair6,18,same_locked_LI_LD_all_endpoints,0.04,10,999999
+H1_T_base2,T,base2,6,same_locked_LI_LD_all_endpoints,0.04,10,999999
+H1_T_base3,T,base3,9,same_locked_LI_LD_all_endpoints,0.04,10,999999
+H1_T_fair6,T,fair6,18,same_locked_LI_LD_all_endpoints,0.04,10,999999
+H2_D-T,D-T,paired_routes,3,same_locked_LI_LD_all_endpoints,0.04,10,999999
+H2_T-D,T-D,paired_routes,3,same_locked_LI_LD_all_endpoints,0.04,10,999999
+H3_D,D,C_only_and_V_only,6,same_locked_LI_LD_all_endpoints,0.04,10,999999
+H3_T,T,C_only_and_V_only,6,same_locked_LI_LD_all_endpoints,0.04,10,999999
