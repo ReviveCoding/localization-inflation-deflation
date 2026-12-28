@@ -1,4 +1,4 @@
-"""Check the release tables without data downloads or third-party dependencies."""
+"""Verify the archived results with the Python standard library."""
 
 import csv
 import hashlib
@@ -210,8 +210,8 @@ def main():
             == [45, 41, 9, 1, 0],
             "Sensitivity",
         )
-        print("55 indexed tables and both 84-component claim sets checked.")
-    print("Stored aggregates verified. This check does not rerun detection or fit a model.")
+        print("Verified 55 analysis tables and 84 component estimates per sample.")
+    print("All aggregate checks passed.")
 
 
 if __name__ == "__main__":

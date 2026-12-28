@@ -1,4 +1,4 @@
-"""Rebuild the README comparison from the two unpooled summary tables."""
+"""Plot overlap and loss counts from the study summary."""
 
 import csv
 from html import escape
@@ -13,8 +13,8 @@ def chart():
         lookup = {(r["sample"], r["system"]): r for r in csv.DictReader(f)}
     art = [
         '<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="378" viewBox="0 0 1140 378" role="img" aria-labelledby="title desc">',
-        '<title id="title">Two comparisons of car localization on Open Images</title>',
-        '<desc id="desc">Left, the share of matched cars at or above 0.95 IoU. Right, the share losing more than two IoU points versus the original box. Each group shows its own sample size.</desc>',
+        '<title id="title">Localization of matched cars on Open Images</title>',
+        '<desc id="desc">The left panel compares high-overlap counts for YOLOv5s and robust LD. The right panel compares large losses with and without gain calibration.</desc>',
         '<rect width="1140" height="378" fill="#F4F7FB" rx="18"/>',
         '<g font-family="Arial, Helvetica, sans-serif">',
         '<path d="M570 28 V350" stroke="#D4DFEC" stroke-width="2"/>',
@@ -27,16 +27,16 @@ def chart():
 
     panels = [
         (
-            "More tight boxes",
-            "Share with IoU ≥ 0.95",
+            "Boxes with IoU ≥ 0.95",
+            "Fraction of matched cars",
             "J_ge95",
             30,
             TEAL,
-            [("Original", "Detector"), ("D/A/M07", "Robust LD")],
+            [("Original", "YOLOv5s"), ("D/A/M07", "Robust LD")],
         ),
         (
-            "Fewer large losses",
-            "Share losing more than 2 IoU points",
+            "IoU losses above 2 percentage points",
+            "Change measured from the detector box",
             "J_loss_gt2pp",
             10,
             BLUE,
@@ -52,7 +52,7 @@ def chart():
         ):
             y = 110 + j * 118
             n = int(lookup[sample, "Original"]["n"])
-            label(x, y, f"{name}  ·  {n:,} cars", 18, MUTED, True)
+            label(x, y, f"{name} ({n:,} cars)", 18, MUTED, True)
             for h, (key, system) in enumerate(methods):
                 pos = y + 31 + 32 * h
                 c = int(lookup[sample, key][col])
@@ -72,7 +72,10 @@ def chart():
         label(
             x,
             345,
-            ["LI Raw with robust LD compared with YOLOv5s", "Same LI region for both searches"][i],
+            [
+                "Robust LD uses the LI Raw search region.",
+                "Both searches use the same outer limits.",
+            ][i],
             16,
             MUTED,
         )

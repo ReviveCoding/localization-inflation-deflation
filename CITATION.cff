@@ -1,11 +1,11 @@
 cff-version: 1.2.0
-message: "Please cite this software if you use the implementation or reported aggregates."
+message: "Cite this release when using the code, pretrained models or evaluation tables."
 type: software
 title: "Localization Inflation and Deflation"
 authors:
   - family-names: Bae
     given-names: Jinwoo
-version: "0.2.0"
+version: "0.2.1"
 keywords:
   - object detection
   - bounding box refinement

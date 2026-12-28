@@ -1,7 +1,7 @@
-"""LI 1.3 candidate summaries. The output is 84 float64 values, no targets.
+"""Compute 84 features for one detection and its associated proposals.
 
-Indices in each four-vector are left, top, right, bottom. Positive values
-describe outward movement, in units of the anchor's width or height.
+Offsets follow left, top, right, bottom order. Positive values extend the
+anchor. Horizontal offsets use its width and vertical offsets use its height.
 """
 
 import math
@@ -20,7 +20,7 @@ N_FEATURES = blocks["perm"].stop
 
 
 def features(row):
-    """Use ID only to randomize score assignment for a paired negative control."""
+    """Compute the candidate features and a control with shuffled scores."""
     x0, y0, x1, y1 = row["baseline"]
     W, H = row["image_wh"]
     w, h = x1 - x0, y1 - y0
@@ -74,13 +74,12 @@ def features(row):
     out[44:48] = (dx > 0).sum(axis=0) / n
     out[48:52] = M
 
-    # Preserve every box and the confidence multiset. Only the score-box
-    # association changes. Candidates can be in arbitrary input order.
+    # Shuffle scores across the same boxes to isolate the effect of score assignment.
     seed = zlib.crc32(str(row["id"]).encode("utf-8"), 20261226)
     qs = np.empty((2, n))
     qs[0] = q
     qs[1] = np.random.Generator(np.random.PCG64(seed)).permutation(q)
-    # Each block: signed weighted mean then three thresholded frontiers.
+    # Each block stores a weighted mean and the outer edge at three score cutoffs.
     paths = out[52:].reshape(2, 4, 4)
     paths[:, 0, :] = (qs @ dx) / max(1.0e-15, mu * n)
     keep = qs[:, None, :] >= np.array([0.10, 0.25, 0.75 * score])[:, None]

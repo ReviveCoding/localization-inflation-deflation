@@ -1,4 +1,4 @@
-"""Array adapters for the released LI and LD components."""
+"""Encode detections and convert between pixel coordinates and signed offsets."""
 
 from types import SimpleNamespace
 
@@ -8,10 +8,10 @@ from . import adapter, features13, policy
 
 
 def encode(records):
-    """Encode preselected, descending-confidence XYXY candidates per anchor.
+    """Encode associated XYXY proposals in decreasing order of confidence.
 
-    Each record has image_wh, baseline, score and candidates. IDs only seed
-    the permuted negative control. No ground truth is read by this function.
+    Each record supplies image_wh, baseline, score and candidates.
+    The negative control uses the record ID to shuffle confidence scores.
     """
     x, boxes, slots = [], [], []
     for i, item in enumerate(records):
@@ -78,9 +78,9 @@ def refine(batch, caps, draws, aux, *, tier=4, learned=None, knobs=None):
     if a.ndim == 2:
         a = a[:, None, :]
     if a.ndim != 3 or a.shape[1] == 0 or a.shape[0] != n or a.shape[2] != 4:
-        raise ValueError("Expected caps shaped (N,K,4)")
+        raise ValueError("Expected one or more search regions per detection with shape (N, K, 4)")
     if not np.isfinite(a).all() or (a < 0).any() or (a > batch.L[:, None] + 1e-8).any():
-        raise ValueError("A cap is outside the frame")
+        raise ValueError("Search limits must lie between the anchor and the image boundary")
     if tier not in (1, 2, 3, 4) or y.shape != (n, 128, 4) or not np.isfinite(y).all():
         raise ValueError("Expected 128 finite joint draws per anchor and a tier from 1 to 4")
     if (y > batch.L[:, None] + 1e-8).any():
@@ -92,7 +92,7 @@ def refine(batch, caps, draws, aux, *, tier=4, learned=None, knobs=None):
 
 
 def registered_outputs(d, names):
-    """Collapse N x 66 x 20 x 4 into the experiment's N x 670 x 4 layout.
+    """Return the 660 LI/LD combinations and the ten ConstrainedJoint controls.
 
     Caps must be in the order specified by results/policies.csv.
     """

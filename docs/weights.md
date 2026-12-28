@@ -1,89 +1,125 @@
 # Pretrained models
 
-Both downloads work offline once you have installed the dependencies. Use the original ZIP directly. The loader reads numerical arrays with `allow_pickle=False`, checks the ZIP against [digests in the source tree](../lild/assets.json) and verifies each selected member. It never extracts a checkpoint into the working tree.
+The LD models refine car detections. The Open Images experiments used boxes from YOLOv5s. The LI calibration tables cover both YOLOv5s and YOLOv5m.
 
-| Download | Contents | Recommended use |
+| Archive | Models | Use |
 | --- | --- | --- |
-| [Starter, 2.1 MB](https://github.com/ReviveCoding/localization-inflation-deflation/releases/download/v0.2.0/lild-starter-v0.2.0.zip) | Five target-trained visual T4 networks with their fitted policies | Refine user-supplied detections with the main LD ensemble |
-| [Complete, 25.7 MB](https://github.com/ReviveCoding/localization-inflation-deflation/releases/download/v0.2.0/lild-weights-v0.2.0.zip) | All 80 LD networks, 320 policy heads and two sets of LI calibration tables | Compare input tiers, target training, transfer, visual input and LI policies |
+| [Starter, 2.1 MB](https://github.com/ReviveCoding/localization-inflation-deflation/releases/download/v0.2.1/lild-starter-v0.2.1.zip) | Five target-trained visual models, tier 4 | Default ensemble for images and saved detections |
+| [Complete, 25.7 MB](https://github.com/ReviveCoding/localization-inflation-deflation/releases/download/v0.2.1/lild-weights-v0.2.1.zip) | All 80 LD models and both LI calibration sets | Feature ablations, transfer, inference without images and LI calibration |
 
-The complete archive includes the starter models. Choose one archive. These are box refiners trained for car localization with YOLOv5s inputs in the Open Images study. You supply a detector or saved boxes. The separate s and m LI calibrations correspond to YOLOv5s and YOLOv5m. There is no claim that the LD networks generalize to new classes, cameras or detectors without evaluation.
+The complete archive includes the starter models. Keep the ZIP intact. The loader checks its SHA-256 digest against [assets.json](../lild/assets.json), verifies each requested member and reads NumPy arrays with `allow_pickle=False`. The v0.2.0 weight archives have the same contents and still work.
 
-## Five decisions per prediction
+## Installation
 
-Each network produces a joint distribution over four boundaries. For each of the five training seeds, LD draws 128 scenarios and evaluates the requested action. The final coordinates are the mean of the five decisions. Averaging network weights or scores would change the decision rule. For debugging, `--seed 1501` runs only one member.
-
-Each LD member stores its network tensors, normalization, temperature, four learned heads for gain, direct correction, mixture and joint choice, and three discrete decision settings. Transfer models also carry a size and frame-conditioned transformation. Models share the action engine, so ten proposed LD policies and ten controls do not require twenty separate network downloads.
-
-| Axis | Values | Meaning |
-| --- | --- | --- |
-| Route | D, T | Target-specific training or source training with target-side adaptation. Both use target labels. |
-| Feature tier | 1 | Anchor and frame geometry plus confidence |
-| | 2 | Adds summary statistics of retained candidates |
-| | 3 | Adds joint geometry and confidence dependence |
-| | 4 | Adds an explicit candidate encoder and association estimates |
-| Image | Off, on | Optional strips sampled at two scales for each edge |
-| Seed | 1501 through 1505 | Independently fitted members |
-
-The full grid has 2 × 4 × 2 × 5 = 80 members. The frozen independent comparison used visual tier 4. Only the target-trained and transfer models at that setting were used for the primary comparison. The grid also includes feature ablations and supporting fits. The 25 development conditions used condition-specific training splits. These archives contain the final Open Images study models. Cross-validation fits are omitted.
-
-## Run on your detections
-
-Use Python 3.11 or 3.12, PyTorch, NumPy, OpenCV and a C++17 compiler with OpenMP. The first inference builds the native solver. On Windows, open an x64 Visual Studio Developer Command Prompt. On Linux, install g++ and its OpenMP runtime.
+Use Python 3.11 or 3.12. The first prediction compiles the C++17 solver with OpenMP. On Linux, use g++. On Windows, use an x64 Visual Studio Developer Command Prompt. Run these commands from the repository root with the starter ZIP in the same directory.
 
 ```sh
 python -m pip install -r requirements-learning.txt
-python -m lild.infer lild-starter-v0.2.0.zip
+python -m lild.infer lild-starter-v0.2.1.zip
 ```
 
-With no input file, the command constructs a synthetic image and 100 artificial expansion scenarios, solves the LI Raw coverage problem and applies the trained LD ensemble. The result includes the original, search and final box in pixel coordinates. The example illustrates the interface. Its search scenarios differ from the study's learned and calibrated LI inputs.
+With no input file, the example generates an image, an anchor and 100 correlated expansion scenarios. LI Raw fits the search region to those scenarios. The five trained LD models then refine the anchor. The example needs no additional data or GPU.
 
-For a real photograph, make a JSON array in the format of [detections.json](../examples/detections.json). Use coordinates from your image. Each entry describes one object in the same frame.
+## Input format
+
+Prepare one JSON file per image. Each entry describes one detection and any lower-scoring proposals that belong to the same object. See [detections.json](../examples/detections.json) for a 320 × 200 example.
+
+| Field | Format |
+| --- | --- |
+| `image_wh` | Width and height in pixels, in that order |
+| `baseline` | Detector box as `[left, top, right, bottom]` in pixels |
+| `score` | Detector confidence in (0, 1] |
+| `candidates` | Up to 32 rows of `[left, top, right, bottom, score]`, highest confidence first. Use `[]` if none are available. |
+| `search` | Outer rectangle in pixels. It must contain the detector box and stay inside the image. |
+| `scenarios` | Alternative to `search`. Supply 100 joint expansion vectors in [anchor units](method.md). |
+
+Include exactly one of `search` and `scenarios` per detection. No candidate may have a higher confidence score than the anchor. The program expects associated proposals, so keep detections of neighboring objects in separate records.
+
+For an image and its detections, run
 
 ```sh
-python -m lild.infer lild-starter-v0.2.0.zip --image car.jpg --input detections.json
-python -m lild.infer lild-weights-v0.2.0.zip --input detections.json --no-visual --route T --action calibrated
+python -m lild.infer lild-starter-v0.2.1.zip --image car.jpg --input detections.json
 ```
 
-Use absolute XYXY pixels for `baseline` and `search`. Supply strictly positive confidence scores in non-increasing order, with the original detection first. Associate the candidates with the same object upstream. The candidate array may be empty and holds at most 32 rows. The search rectangle must include the anchor and fit inside the frame. Alternatively, supply `scenarios` as 100 joint vectors in nonnegative anchor units, in left, top, right, bottom order. Supply one of these two fields per record.
+The output fields `anchor_xyxy`, `search_xyxy` and `refined_xyxy` contain pixel coordinates in input order. The default is CPU inference. Use `--device cuda` with a CUDA-enabled installation of PyTorch.
 
-The example JSON uses a synthetic 320 × 200 frame. You can run it without a photograph using the second command and `--input examples/detections.json`. The default device is CPU. CUDA is optional. Apply the same sample preprocessing and evaluate on your own data before using a new detector.
+The complete ZIP also supports inference from boxes alone. This example uses the supplied JSON file and the calibrated gain rule.
 
-## Array API
+```sh
+python -m lild.infer lild-weights-v0.2.1.zip --input examples/detections.json --no-visual --route T --action calibrated
+```
+
+## Python API
 
 ```python
 import json
 from pathlib import Path
+
 from lild.pretrained import Weights
 
-rows = json.loads(Path("examples/detections.json").read_text())
-model = Weights("lild-weights-v0.2.0.zip")
-boxes = model.refine(rows, visual=False, route="T", action="calibrated")
+records = json.loads(Path("examples/detections.json").read_text())
+model = Weights("lild-weights-v0.2.1.zip")
+boxes = model.refine(records, visual=False, route="T", action="calibrated")
 ```
 
-For a single image with multiple detections, pass the list and the uint8 BGR array together. For precomputed patches and multiple search regions, `model.predict(batch, caps)` yields signed offsets of shape N × K × 20 × 4. See [the coordinate and policy guide](method.md) and the [ordered action names](../lild/pretrained.py). All controls in the registered experiment used the Constrained Joint cap.
+For visual inference, pass an OpenCV image as the second argument to `model.refine(records, image)`. For precomputed image strips and multiple search regions, `model.predict(batch, caps)` returns offsets with shape `(N, K, 20, 4)`. The [array reference](method.md) lists the dimensions and action order.
 
-## LI calibration and reproducibility
+## Model selection
 
-The full archive includes detector-specific aggregate risk tables, quantile cut points and selected prices for all four levels. For the ten LI v1.5 methods, pass the three earlier reference regions for the requested level.
+| Option | Values | Input or training method |
+| --- | --- | --- |
+| `--route` | D | Train on the target dataset |
+| | T | Train on the source dataset, then adapt to labeled target data |
+| `--tier` | 1 | Anchor geometry, frame boundaries and confidence |
+| | 2 | Tier 1 plus candidate summary statistics |
+| | 3 | Tier 2 plus joint geometry and the relationship between confidence and position |
+| | 4 | Tier 3 plus a learned candidate encoder and association scores |
+| `--no-visual` | Omitted by default | Select the model trained without image strips |
+| `--seed` | 1501 to 1505 | Run one fitted member. Omit to average all five predictions. |
+
+Each network draws 128 joint boundary scenarios and evaluates the requested action. The ensemble averages the resulting box coordinates. The 80 networks span two training routes, four feature tiers, two image settings and five seeds. The prespecified comparison used visual tier 4 on both routes.
+
+Each network comes with normalization parameters, a temperature, four fitted decision heads and three settings for expert and policy selection. Transfer models also include a transformation conditional on object size and proximity to the frame. The same network supports ten proposed actions and ten controls.
+
+## LI calibration
+
+The complete archive stores quantile cut points, aggregate risk tables and fitted prices at four coverage levels. The ten LI v1.5 policies take three reference regions as inputs. Each region is an N × 4 array of outward offsets. This example applies the YOLOv5s calibration at level 4.
 
 ```python
 from lild import li15
 from lild.api import encode
 
-def inflation_regions(model, rows, competitive_joint, tree_rank, li_rank):
-    batch = encode(rows)
-    references = {4: {"CompetitiveJoint": competitive_joint,
-                       "TreeRank": tree_rank, "LIrank": li_rank}}
-    return li15.predict(model.inflation("s"), batch.X, batch.L, references, 4)
+def inflation_regions(model, records, competitive_joint, tree_rank, li_rank):
+    batch = encode(records)
+    regions = {4: {
+        "CompetitiveJoint": competitive_joint,
+        "TreeRank": tree_rank,
+        "LIrank": li_rank,
+    }}
+    return li15.predict(model.inflation("s"), batch.X, batch.L, regions, 4)
 ```
 
-Each input region has shape N × 4 in nonnegative anchor units. The LI Raw solver is a separate path. The original scenario generator refers to individual training neighbors and residuals. The release omits that store, detector weights, annotations, raw images, model training histories and fold predictions. To reproduce the study's LD output for a specific input you need its calibrated L4 search region, associated candidates and image strips. The public ZIP alone cannot reconstruct the original detector-to-L4 pipeline.
+LI Raw takes a different input. Its original scenario generator uses individual training examples and their residuals. The public solver accepts precomputed scenarios. To reproduce a particular LD prediction from the study, supply the original calibrated search region, detection, candidates and image strips.
 
-## Export checks
+The archives omit detector weights, training examples, images, annotations, cross-validation fits and individual predictions. The development experiments used separate training splits for each condition.
 
-- All 80 LD exports matched the original checkpoint predictions exactly on three synthetic anchors, three alternative regions and 20 actions per anchor. This covers 14,400 box outputs. Both detector-specific LI exports matched all 240 synthetic outputs across ten policies and four levels.
-- A separate CPU check on Windows used the first 12 matched cars from each stored sample, with the original patches and caps. The largest absolute difference from archived robust LD offsets was 2.29 × 10⁻⁸ in validation and 1.124 × 10⁻⁷ in replication, in units of anchor width or height. The check covered both routes with visual T4, nonvisual T4 and visual T1. The s-calibrated LI outputs agreed exactly using the three original reference regions.
-- These checks verify export fidelity on the stated inputs. They do not estimate accuracy. For accuracy and uncertainty, see [evaluation](evaluation.md).
+## Export verification
 
-To exercise every model locally, set `LILD_WEIGHTS` to the path of the complete ZIP and run `python -m unittest discover -v`. The starter ZIP runs the ensemble checks and skips the full-grid tests.
+The export test compared each network with its original checkpoint on three synthetic anchors, three search regions and 20 actions. All 14,400 predicted boxes matched exactly. Both LI calibration sets also matched the original 240 outputs across four levels and ten policies.
+
+A Windows CPU check used the first 12 matched cars from each stored sample. It covered both training routes with visual tier 4, nonvisual tier 4 and visual tier 1. The largest absolute differences from the archived robust LD offsets were 2.29 × 10⁻⁸ on validation and 1.124 × 10⁻⁷ on replication, in units of anchor width or height. The YOLOv5s LI outputs matched exactly with the original reference regions.
+
+To run the public tests with all models on Linux, use
+
+```sh
+LILD_WEIGHTS=lild-weights-v0.2.1.zip python -m unittest discover -v
+```
+
+In a Windows Developer Command Prompt, use
+
+```bat
+set LILD_WEIGHTS=lild-weights-v0.2.1.zip
+python -m unittest discover -v
+```
+
+The [evaluation](evaluation.md) reports localization accuracy. The tests above check whether the exported models reproduce their original predictions.

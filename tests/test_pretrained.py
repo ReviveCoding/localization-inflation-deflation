@@ -1,4 +1,4 @@
-"""Array checks run everywhere. Set LILD_WEIGHTS to test the published ZIP."""
+"""Set LILD_WEIGHTS to a release ZIP to run the model tests."""
 
 import importlib.util
 import os

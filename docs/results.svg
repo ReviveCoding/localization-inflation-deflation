@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1140" height="378" viewBox="0 0 1140 378" role="img" aria-labelledby="title desc">
-<title id="title">Two comparisons of car localization on Open Images</title>
-<desc id="desc">Left, the share of matched cars at or above 0.95 IoU. Right, the share losing more than two IoU points versus the original box. Each group shows its own sample size.</desc>
+<title id="title">Localization of matched cars on Open Images</title>
+<desc id="desc">The left panel compares high-overlap counts for YOLOv5s and robust LD. The right panel compares large losses with and without gain calibration.</desc>
 <rect width="1140" height="378" fill="#F4F7FB" rx="18"/>
 <g font-family="Arial, Helvetica, sans-serif">
 <path d="M570 28 V350" stroke="#D4DFEC" stroke-width="2"/>
-<text x="30" y="43" font-size="26" font-weight="700" fill="#162741" text-anchor="start">More tight boxes</text>
-<text x="30" y="71" font-size="19" font-weight="400" fill="#435875" text-anchor="start">Share with IoU ≥ 0.95</text>
-<text x="30" y="110" font-size="18" font-weight="700" fill="#435875" text-anchor="start">Validation  ·  1,196 cars</text>
-<text x="30" y="141" font-size="17" font-weight="400" fill="#162741" text-anchor="start">Detector</text>
+<text x="30" y="43" font-size="26" font-weight="700" fill="#162741" text-anchor="start">Boxes with IoU ≥ 0.95</text>
+<text x="30" y="71" font-size="19" font-weight="400" fill="#435875" text-anchor="start">Fraction of matched cars</text>
+<text x="30" y="110" font-size="18" font-weight="700" fill="#435875" text-anchor="start">Validation (1,196 cars)</text>
+<text x="30" y="141" font-size="17" font-weight="400" fill="#162741" text-anchor="start">YOLOv5s</text>
 <rect x="155" y="126" width="232.000" height="17" rx="4" fill="#E0E8F1"/>
 <rect x="155" y="126" width="125.440" height="17" rx="4" fill="#8B9CB6"/>
 <text x="544" y="141" font-size="18" font-weight="400" fill="#435875" text-anchor="end">194  (16.2%)</text>
@@ -15,8 +15,8 @@
 <rect x="155" y="158" width="232.000" height="17" rx="4" fill="#E0E8F1"/>
 <rect x="155" y="158" width="185.574" height="17" rx="4" fill="#00765F"/>
 <text x="544" y="173" font-size="18" font-weight="700" fill="#00765F" text-anchor="end">287  (24.0%)</text>
-<text x="30" y="228" font-size="18" font-weight="700" fill="#435875" text-anchor="start">Exploratory replication  ·  319 cars</text>
-<text x="30" y="259" font-size="17" font-weight="400" fill="#162741" text-anchor="start">Detector</text>
+<text x="30" y="228" font-size="18" font-weight="700" fill="#435875" text-anchor="start">Exploratory replication (319 cars)</text>
+<text x="30" y="259" font-size="17" font-weight="400" fill="#162741" text-anchor="start">YOLOv5s</text>
 <rect x="155" y="244" width="232.000" height="17" rx="4" fill="#E0E8F1"/>
 <rect x="155" y="244" width="143.030" height="17" rx="4" fill="#8B9CB6"/>
 <text x="544" y="259" font-size="18" font-weight="400" fill="#435875" text-anchor="end">59  (18.5%)</text>
@@ -24,11 +24,11 @@
 <rect x="155" y="276" width="232.000" height="17" rx="4" fill="#E0E8F1"/>
 <rect x="155" y="276" width="208.485" height="17" rx="4" fill="#00765F"/>
 <text x="544" y="291" font-size="18" font-weight="700" fill="#00765F" text-anchor="end">86  (27.0%)</text>
-<text x="30" y="345" font-size="16" font-weight="400" fill="#435875" text-anchor="start">LI Raw with robust LD compared with YOLOv5s</text>
+<text x="30" y="345" font-size="16" font-weight="400" fill="#435875" text-anchor="start">Robust LD uses the LI Raw search region.</text>
 <text x="544" y="345" font-size="15" font-weight="400" fill="#435875" text-anchor="end">0 to 30%</text>
-<text x="600" y="43" font-size="26" font-weight="700" fill="#162741" text-anchor="start">Fewer large losses</text>
-<text x="600" y="71" font-size="19" font-weight="400" fill="#435875" text-anchor="start">Share losing more than 2 IoU points</text>
-<text x="600" y="110" font-size="18" font-weight="700" fill="#435875" text-anchor="start">Validation  ·  1,196 cars</text>
+<text x="600" y="43" font-size="26" font-weight="700" fill="#162741" text-anchor="start">IoU losses above 2 percentage points</text>
+<text x="600" y="71" font-size="19" font-weight="400" fill="#435875" text-anchor="start">Change measured from the detector box</text>
+<text x="600" y="110" font-size="18" font-weight="700" fill="#435875" text-anchor="start">Validation (1,196 cars)</text>
 <text x="600" y="141" font-size="17" font-weight="400" fill="#162741" text-anchor="start">Uncalibrated</text>
 <rect x="725" y="126" width="232.000" height="17" rx="4" fill="#E0E8F1"/>
 <rect x="725" y="126" width="205.619" height="17" rx="4" fill="#8B9CB6"/>
@@ -37,7 +37,7 @@
 <rect x="725" y="158" width="232.000" height="17" rx="4" fill="#E0E8F1"/>
 <rect x="725" y="158" width="27.157" height="17" rx="4" fill="#205DAD"/>
 <text x="1114" y="173" font-size="18" font-weight="700" fill="#205DAD" text-anchor="end">14  (1.2%)</text>
-<text x="600" y="228" font-size="18" font-weight="700" fill="#435875" text-anchor="start">Exploratory replication  ·  319 cars</text>
+<text x="600" y="228" font-size="18" font-weight="700" fill="#435875" text-anchor="start">Exploratory replication (319 cars)</text>
 <text x="600" y="259" font-size="17" font-weight="400" fill="#162741" text-anchor="start">Uncalibrated</text>
 <rect x="725" y="244" width="232.000" height="17" rx="4" fill="#E0E8F1"/>
 <rect x="725" y="244" width="218.182" height="17" rx="4" fill="#8B9CB6"/>
@@ -46,6 +46,6 @@
 <rect x="725" y="276" width="232.000" height="17" rx="4" fill="#E0E8F1"/>
 <rect x="725" y="276" width="21.818" height="17" rx="4" fill="#205DAD"/>
 <text x="1114" y="291" font-size="18" font-weight="700" fill="#205DAD" text-anchor="end">3  (0.9%)</text>
-<text x="600" y="345" font-size="16" font-weight="400" fill="#435875" text-anchor="start">Same LI region for both searches</text>
+<text x="600" y="345" font-size="16" font-weight="400" fill="#435875" text-anchor="start">Both searches use the same outer limits.</text>
 <text x="1114" y="345" font-size="15" font-weight="400" fill="#435875" text-anchor="end">0 to 10%</text>
 </g></svg>

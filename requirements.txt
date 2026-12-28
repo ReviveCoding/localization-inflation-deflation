@@ -1,2 +1,2 @@
-# Core demo and numerical tests. A local C++17 compiler with OpenMP is also needed.
+# The native solver also requires a C++17 compiler with OpenMP.
 numpy>=1.26,<3

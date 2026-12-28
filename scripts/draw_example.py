@@ -1,4 +1,4 @@
-"""Regenerate the synthetic geometry illustration from the packaged demo."""
+"""Draw the three stages of the synthetic example in a common coordinate system."""
 
 from pathlib import Path
 from lild.demo import example
@@ -11,8 +11,8 @@ def draw():
     slate, blue, green = "#253753", "#1b5cbd", "#04765b"
     parts = [
         '<svg xmlns="http://www.w3.org/2000/svg" width="1110" height="344" viewBox="0 0 1110 344" role="img" aria-labelledby="title description">',
-        '<title id="title">How the two stages move an anchor</title>',
-        '<desc id="description">Three panels use the same coordinate scale. The anchor and three candidates define the input. LI produces a larger search rectangle. LD moves edges in either direction within that rectangle.</desc>',
+        '<title id="title">Detector box, search region and final box</title>',
+        '<desc id="description">The search region covers 95 of 100 simulated expansions. The final box extends past the detector on three sides and moves inward at the top.</desc>',
         '<rect width="1110" height="344" rx="16" fill="#f3f6fb"/>',
         '<g font-family="Arial, sans-serif">',
     ]
@@ -31,9 +31,9 @@ def draw():
 
     for k, (name, desc) in enumerate(
         [
-            ("1   Detector output", "Anchor and lower-scoring candidates"),
-            ("2   Inflation", f"Search region covers {covered} of 100 scenarios"),
-            ("3   Deflation", "Final box respects the search region"),
+            ("Detector output", "Detector box and three proposals"),
+            ("Inflation", f"{covered} of 100 scenarios covered"),
+            ("Deflation", f"Top edge moves inward by {chosen[1] - anchor[1]:.2f} pixels"),
         ]
     ):
         parts.append(f'<g transform="translate({23+370*k},0)">')
@@ -63,7 +63,7 @@ def draw():
     line(
         23,
         321,
-        "Synthetic geometry   /   Same 320 × 200 frame in each panel   /   No evaluation images or labels",
+        "Synthetic example. Each panel shows the same 320 × 200 image.",
         15,
         "#465e7a",
     )

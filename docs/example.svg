@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1110" height="344" viewBox="0 0 1110 344" role="img" aria-labelledby="title description">
-<title id="title">How the two stages move an anchor</title>
-<desc id="description">Three panels use the same coordinate scale. The anchor and three candidates define the input. LI produces a larger search rectangle. LD moves edges in either direction within that rectangle.</desc>
+<title id="title">Detector box, search region and final box</title>
+<desc id="description">The search region covers 95 of 100 simulated expansions. The final box extends past the detector on three sides and moves inward at the top.</desc>
 <rect width="1110" height="344" rx="16" fill="#f3f6fb"/>
 <g font-family="Arial, sans-serif">
 <g transform="translate(23,0)">
-<text x="0" y="36" font-size="21" fill="#253753" font-weight="700">1   Detector output</text>
+<text x="0" y="36" font-size="21" fill="#253753" font-weight="700">Detector output</text>
 <g transform="translate(0,52)">
 <rect x="0.00" y="0.00" width="320.00" height="200.00" fill="#ffffff" stroke="#d6dfec" stroke-width="1" stroke-dasharray="none"/>
 <path d="M20 1v198" stroke="#eff3f8"/>
@@ -36,10 +36,10 @@
 <rect x="74.00" y="62.00" width="164.00" height="90.00" fill="none" stroke="#8c9eb8" stroke-width="1.6" stroke-dasharray="3 3"/>
 <rect x="80.00" y="61.00" width="150.00" height="90.00" fill="none" stroke="#253753" stroke-width="2.6" stroke-dasharray="none"/>
 </g>
-<text x="0" y="279" font-size="15" fill="#253753" font-weight="400">Anchor and lower-scoring candidates</text>
+<text x="0" y="279" font-size="15" fill="#253753" font-weight="400">Detector box and three proposals</text>
 </g>
 <g transform="translate(393,0)">
-<text x="0" y="36" font-size="21" fill="#1b5cbd" font-weight="700">2   Inflation</text>
+<text x="0" y="36" font-size="21" fill="#1b5cbd" font-weight="700">Inflation</text>
 <g transform="translate(0,52)">
 <rect x="0.00" y="0.00" width="320.00" height="200.00" fill="#ffffff" stroke="#d6dfec" stroke-width="1" stroke-dasharray="none"/>
 <path d="M20 1v198" stroke="#eff3f8"/>
@@ -69,10 +69,10 @@
 <rect x="50.68" y="49.91" width="208.93" height="115.77" fill="#eaf2ff" stroke="#1b5cbd" stroke-width="2.4" stroke-dasharray="none"/>
 <rect x="80.00" y="61.00" width="150.00" height="90.00" fill="none" stroke="#66788f" stroke-width="1.5" stroke-dasharray="4 5"/>
 </g>
-<text x="0" y="279" font-size="15" fill="#253753" font-weight="400">Search region covers 95 of 100 scenarios</text>
+<text x="0" y="279" font-size="15" fill="#253753" font-weight="400">95 of 100 scenarios covered</text>
 </g>
 <g transform="translate(763,0)">
-<text x="0" y="36" font-size="21" fill="#04765b" font-weight="700">3   Deflation</text>
+<text x="0" y="36" font-size="21" fill="#04765b" font-weight="700">Deflation</text>
 <g transform="translate(0,52)">
 <rect x="0.00" y="0.00" width="320.00" height="200.00" fill="#ffffff" stroke="#d6dfec" stroke-width="1" stroke-dasharray="none"/>
 <path d="M20 1v198" stroke="#eff3f8"/>
@@ -103,7 +103,7 @@
 <rect x="70.25" y="64.27" width="163.06" height="89.32" fill="#d2f7e9" stroke="#04765b" stroke-width="3" stroke-dasharray="none"/>
 <rect x="80.00" y="61.00" width="150.00" height="90.00" fill="none" stroke="#66788f" stroke-width="1.5" stroke-dasharray="4 5"/>
 </g>
-<text x="0" y="279" font-size="15" fill="#253753" font-weight="400">Final box respects the search region</text>
+<text x="0" y="279" font-size="15" fill="#253753" font-weight="400">Top edge moves inward by 3.27 pixels</text>
 </g>
-<text x="23" y="321" font-size="15" fill="#465e7a" font-weight="400">Synthetic geometry   /   Same 320 × 200 frame in each panel   /   No evaluation images or labels</text>
+<text x="23" y="321" font-size="15" fill="#465e7a" font-weight="400">Synthetic example. Each panel shows the same 320 × 200 image.</text>
 </g></svg>

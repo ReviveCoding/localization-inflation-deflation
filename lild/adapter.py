@@ -1,7 +1,4 @@
-"""Policy features and target-domain transport from the experiment runner.
-
-The caller supplies the tensors. There is no checkpoint or dataset lookup.
-"""
+"""Compute policy inputs and transfer boundary samples between domains."""
 
 import numpy as np
 

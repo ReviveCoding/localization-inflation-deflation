@@ -1,7 +1,7 @@
-"""Verified, pickle-free LI and LD parameter archives and inference.
+"""Read fitted LI and LD parameters directly from a release ZIP.
 
-All weights are read directly from the release ZIP. The outer digest is
-pinned in the source tree. Nothing is extracted, downloaded or trained.
+Check the archive digest before opening it and verify each requested
+model against the manifest. All parameters are numeric NumPy arrays.
 """
 
 import hashlib
@@ -95,7 +95,7 @@ class Weights:
         }
 
     def deflation(self, *, seed, route="D", tier=4, visual=True):
-        """Load a network, four fitted policy heads, transfer map and choices."""
+        """Load one fitted network, its decision heads and any transfer parameters."""
         import torch
 
         a = self._arrays(_ld_name(route, tier, visual, seed))
@@ -116,7 +116,7 @@ class Weights:
         return network, heads, a.get("transfer"), knobs
 
     def predict(self, batch, caps, *, route="D", tier=4, visual=True, seeds=SEEDS, device="cpu"):
-        """Return signed offsets (N, K, 20, 4), averaging actions after search."""
+        """Average offsets over seeds after evaluating all 20 actions per search region."""
         from . import net12
 
         seeds = tuple(seeds)
@@ -179,7 +179,9 @@ def search_caps(records, batch):
     result = []
     for i, item in enumerate(records):
         if ("search" in item) == ("scenarios" in item):
-            raise ValueError("Supply exactly one of search and scenarios per anchor")
+            raise ValueError(
+                "Each detection needs either search or scenarios, but cannot have both"
+            )
         if "scenarios" in item:
             scenarios = np.asarray(item["scenarios"], dtype=float)
             result.append(raw_direction(scenarios[None], batch.L[i : i + 1])[0])

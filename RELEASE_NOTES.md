@@ -1,34 +1,26 @@
-# Localization Inflation and Deflation v0.2.0
+# Localization Inflation and Deflation v0.2.1
 
-A pretrained bounding-box refiner for car detections. The model estimates where an object ends, then decides whether each boundary is worth moving. You can change the search region or decision policy while keeping the detector and fitted boundary network fixed.
+This patch updates the documentation, figure labels, command-line help and code comments for LI v1.5 and LD v1.2. It also documents how many boxes crossed the 0.95 IoU threshold in each direction. The inference code, trained parameters and experiment results are unchanged. Both weight archives are byte-for-byte identical to v0.2.0.
 
-## Run it
+## Files
 
-Download [starter weights](https://github.com/ReviveCoding/localization-inflation-deflation/releases/download/v0.2.0/lild-starter-v0.2.0.zip) to the repository root. Use Python 3.11 or 3.12 and a C++17 compiler with OpenMP.
+| Download | Contents |
+| --- | --- |
+| [Starter weights](https://github.com/ReviveCoding/localization-inflation-deflation/releases/download/v0.2.1/lild-starter-v0.2.1.zip) | Five visual models for car detections, 2.1 MB |
+| [Complete weights](https://github.com/ReviveCoding/localization-inflation-deflation/releases/download/v0.2.1/lild-weights-v0.2.1.zip) | All 80 LD models, 320 decision heads and two LI calibration sets, 25.7 MB |
+| [Results](https://github.com/ReviveCoding/localization-inflation-deflation/releases/download/v0.2.1/lild-results-v0.2.1.zip) | 55 analysis tables and an offline verification script, 5.7 MB |
+| [Source](https://github.com/ReviveCoding/localization-inflation-deflation/releases/download/v0.2.1/localization-inflation-deflation-v0.2.1.zip) | Python and C++ code, examples, documentation and tests |
+| [SHA256SUMS.txt](https://github.com/ReviveCoding/localization-inflation-deflation/releases/download/v0.2.1/SHA256SUMS.txt) | Checksums for the four ZIP files above |
+
+## First run
+
+Extract the source, place the starter ZIP in the repository root and leave it compressed. The example requires Python 3.11 or 3.12 and a C++17 compiler with OpenMP.
 
 ```sh
 python -m pip install -r requirements-learning.txt
-python -m lild.infer lild-starter-v0.2.0.zip
+python -m lild.infer lild-starter-v0.2.1.zip
 ```
 
-The command runs the trained five-member ensemble on a synthetic example. [Bring your own detections](https://github.com/ReviveCoding/localization-inflation-deflation/blob/v0.2.0/docs/weights.md) or [read the design](https://github.com/ReviveCoding/localization-inflation-deflation/blob/v0.2.0/docs/design.md).
+The example runs the trained ensemble on a synthetic image. For real images, supply your own detections, associated proposals and search limits. The detector and the individual training records used to generate the original search regions are outside this distribution.
 
-## Study highlights
-
-- More high-overlap boxes. On 1,196 matched Open Images validation cars, the fixed robust model raised mean IoU from 85.801% to 86.468%. The number of cars reaching IoU ≥ 0.95 rose from 194 to 287. In a separate exploratory replication with 319 cars, the count rose from 59 to 86.
-- Fewer large losses when calibrating decisions. Holding the outer region fixed, the calibrated policy reduced the count of IoU losses above two percentage points from 106 to 14 and from 30 to 3. Large improvements also became less frequent.
-- Target-specific fitting improved region recall, region precision and IoU over transfer after Holm correction in both samples. The adjusted experiment did not establish simultaneous superiority over the original detector on all three metrics.
-
-[Evaluation and tradeoffs](https://github.com/ReviveCoding/localization-inflation-deflation/blob/v0.2.0/docs/evaluation.md) · [Stored measurements](https://github.com/ReviveCoding/localization-inflation-deflation/blob/v0.2.0/results/summary.csv)
-
-## Assets
-
-| File | Contents |
-| --- | --- |
-| `lild-starter-v0.2.0.zip` | Five visual LD models with fitted decisions, 2.1 MB |
-| `lild-weights-v0.2.0.zip` | All 80 models, including the starter set, 320 decision heads and LI calibration for two detectors, 25.7 MB |
-| `lild-results-v0.2.0.zip` | 55 aggregate analysis tables, registered comparisons and an offline verifier, 5.7 MB |
-| `localization-inflation-deflation-v0.2.0.zip` | Tested source snapshot with inference examples and documentation |
-| `SHA256SUMS.txt` | Digests of the four packaged ZIPs |
-
-The source and ZIP assets use distribution version 0.2.0. Research versions remain LI v1.5 and LD v1.2. Weight files contain numeric arrays with no serialized Python objects. The original detector, individual training neighbors, images, annotations, and raw predictions are excluded. The package accepts saved detections and user-supplied search rectangles or expansion scenarios.
+[Input format](https://github.com/ReviveCoding/localization-inflation-deflation/blob/v0.2.1/docs/weights.md#input-format) · [Method](https://github.com/ReviveCoding/localization-inflation-deflation/blob/v0.2.1/docs/design.md) · [Evaluation on Open Images](https://github.com/ReviveCoding/localization-inflation-deflation/blob/v0.2.1/docs/evaluation.md)

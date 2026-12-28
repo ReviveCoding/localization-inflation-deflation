@@ -1,4 +1,4 @@
-// LD 1.2. Fixed-scenario exact box scoring. d is always relative to B0.
+// Score boxes against a fixed set of boundary samples. All offsets use the original box.
 #include <algorithm>
 #include <array>
 #include <vector>
@@ -68,7 +68,7 @@ struct Owner {
     int best, theta, neutral;
     const double *head, *w6, *w10;
     M lam[24];
-    // One-way cache, collision means recomputation, never approximate reuse.
+    // On a hash collision, recompute the score for the requested coordinates.
     static constexpr int H = 8192;
     unsigned stamp[H] = {}, epoch = 0;
     Eval cache[H];

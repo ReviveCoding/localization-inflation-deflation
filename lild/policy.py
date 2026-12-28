@@ -1,5 +1,7 @@
-"""Native finite-menu LD 1.2 solver. No test-time label access.
-All coordinates signed fractions of the original width or height in L,T,R,B order.
+"""Fit decision heads and call the C++ box search.
+
+Offsets are signed fractions of the detector box width or height in
+left, top, right, bottom order.
 """
 
 import ctypes as ct
@@ -70,7 +72,7 @@ def _load():
 def _full(a, n, *dims):
     a = np.ascontiguousarray(a, dtype="d")
     if a.shape != (n, *dims) or not np.isfinite(a).all():
-        raise ValueError(("shape/finite", a.shape, n, dims))
+        raise ValueError(f"Expected a finite array of shape {(n, *dims)}, got {a.shape}")
     return a
 
 
@@ -100,7 +102,7 @@ def _features(Y, Q, V, U, H, C):
 def predict(
     draws, caps, gate, quality, small, unc, candidates, heads, knobs=None, return_options=False
 ):
-    """heads may contain: frame, signed, residual, peaks, medians, disagree, learned."""
+    """Score the ten LD policies and ten controls for each search region."""
     H = heads if heads is not None else {}
     n, S, _ = draws.shape
     if caps.ndim == 2:
@@ -110,10 +112,10 @@ def predict(
     A = _full(caps, n, k, 4)
     C = _full(candidates, n, 32, 5)
     if not (1 <= S <= 512 and np.min(A) >= -1e-8 and np.all(1 + Y[:, :, :2] + Y[:, :, 2:] > 0)):
-        raise ValueError("invalid draws or LI")
+        raise ValueError("Check the number of draws, box dimensions and search limits")
     Q, V, U, G = (_full(d, n, 4) for d in (quality, small, unc, gate))
     if not all(np.all((d >= -1e-7) & (d <= 1 + 1.0e-7)) for d in (Q, V, U)):
-        raise ValueError("expected q,v,U in [0,1]")
+        raise ValueError("Quality, size and uncertainty weights must be in [0, 1]")
     if A.min() < 0:
         A = np.maximum(0, A)
     F = np.zeros((n, 202), dtype="d")
@@ -145,7 +147,7 @@ def predict(
             p = np.exp(mix - mix.max(2, keepdims=True))
             F[:, 52:76] = (p / p.sum(2, keepdims=True)).reshape(n, 24)
     if not np.isfinite(F).all():
-        raise ValueError("nonfinite policy heads")
+        raise ValueError("The decision head returned a nonfinite value")
     defaults = dict(
         eta=0.005,
         beta=0.0025,
@@ -167,7 +169,7 @@ def predict(
         and 0 <= K[7] < 24
         and 0 <= K[8] < 16
     ):
-        raise ValueError("invalid knobs")
+        raise ValueError("Invalid policy parameters")
     out = np.empty((n, k, 20, 4), dtype="d")
     opt = np.empty((n, k, 24, 4), dtype="d") if return_options else None
     exp = np.empty((n, 4, 4), dtype="d") if return_options else None
@@ -177,14 +179,14 @@ def predict(
         k,
         S,
         threads,
-        *(x.ctypes.data if x is not None else None for x in (Y, A, C, F, K, out, opt, exp))
+        *(x.ctypes.data if x is not None else None for x in (Y, A, C, F, K, out, opt, exp)),
     )
     if not (
         np.isfinite(out).all()
         and (out >= -0.49 - 1.0e-12).all()
         and (out <= A[:, :, None, :] + 1.0e-12).all()
     ):
-        raise ValueError("bad solver output")
+        raise ValueError("The solver returned a nonfinite or out-of-bounds offset")
     if return_options:
         return out, opt, exp
     return out
@@ -218,7 +220,7 @@ def _gains(Y, y, d):
 
 
 def _train(x, y, targets, typ, seed):
-    """Amortized, two hidden layers. Zero intercept in action space ensures exact origin."""
+    """Fit a two-layer head with zero predicted gain for a zero displacement."""
     import torch
     from torch import nn
     from torch.nn import functional as F
@@ -275,9 +277,10 @@ def _train(x, y, targets, typ, seed):
 
 
 def fit(draws, caps, gate, quality, small, unc, candidates, heads, y, seed=1501, groups=None):
-    """Train gain on OOF scenarios. Mix on gain-fold held-out actions. M10 on disjoint
-    held-out groups excluded from both lower heads. Never pass evaluation y or groups.
-    Optional groups are drive/author/image clusters. Supply one reference cap per object.
+    """Fit the decision heads from out-of-fold training predictions.
+
+    Use one reference region per object. Gain estimation, expert mixing and
+    joint selection use separate groups of drives, image authors or frames.
     """
     Y = np.asarray(draws, dtype="d")
     n = len(Y)
@@ -290,7 +293,7 @@ def fit(draws, caps, gate, quality, small, unc, candidates, heads, y, seed=1501,
     groups = np.asarray(groups)
     order = np.random.default_rng(seed).permutation(np.unique(groups))
     if len(order) < 3:
-        raise ValueError("3 internal groups needed for separate gain, mixing and joint fits")
+        raise ValueError("At least three groups are required for gain, mixture and joint fitting")
     j = max(1, int(0.5 * len(order)))
     k = max(1, int(0.25 * len(order)))
     first, second, last = [

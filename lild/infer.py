@@ -1,4 +1,4 @@
-"""Run an exported LD ensemble on supplied detections or a synthetic example."""
+"""Refine saved detections. Omit --input to run the synthetic example."""
 
 import argparse
 import json
@@ -11,7 +11,7 @@ from .pretrained import ACTIONS, SEEDS, Weights, search_caps
 
 
 def example():
-    """An artificial image and anchor with correlated LI expansion scenarios."""
+    """Generate one image and 100 correlated expansion scenarios."""
     image = np.full((200, 320, 3), (194, 182, 174), dtype=np.uint8)
     image[64:153, 75:234] = (95, 87, 30)
     image[75:102, 89:213] = (228, 208, 178)
@@ -33,15 +33,39 @@ def example():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("weights", type=Path, help="Original starter or full release ZIP")
-    parser.add_argument("--input", type=Path, help="JSON array of detections in one image")
-    parser.add_argument("--image", type=Path, help="Image corresponding to the JSON array")
-    parser.add_argument("--tier", type=int, choices=range(1, 5), default=4)
-    parser.add_argument("--route", choices=("D", "T"), default="D")
-    parser.add_argument("--no-visual", action="store_true", help="Use the nonvisual network")
-    parser.add_argument("--action", choices=ACTIONS, default="robust")
-    parser.add_argument("--seed", type=int, choices=SEEDS, help="Run one member for inspection")
-    parser.add_argument("--device", default="cpu", choices=("cpu", "cuda"))
+    parser.add_argument("weights", type=Path, help="Path to the starter or complete weight ZIP")
+    parser.add_argument("--input", type=Path, help="JSON file containing detections for one image")
+    parser.add_argument("--image", type=Path, help="Image file for visual inference")
+    parser.add_argument(
+        "--tier",
+        type=int,
+        choices=range(1, 5),
+        default=4,
+        help="Feature tier, from anchor geometry (1) to learned candidate features (4, default)",
+    )
+    parser.add_argument(
+        "--route",
+        choices=("D", "T"),
+        default="D",
+        help="Target training (D, default) or transfer with target adaptation (T)",
+    )
+    parser.add_argument(
+        "--no-visual",
+        action="store_true",
+        help="Use the model trained without image strips. Requires the complete ZIP.",
+    )
+    parser.add_argument(
+        "--action",
+        choices=ACTIONS,
+        default="robust",
+        help="Boundary decision rule (default: robust)",
+    )
+    parser.add_argument(
+        "--seed", type=int, choices=SEEDS, help="Run one seed instead of the five-model ensemble"
+    )
+    parser.add_argument(
+        "--device", default="cpu", choices=("cpu", "cuda"), help="PyTorch device (default: cpu)"
+    )
     args = parser.parse_args()
     if args.input is None:
         if args.image:

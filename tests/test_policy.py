@@ -109,7 +109,7 @@ def test_policy(n=16):
     np.testing.assert_allclose(area[:, :, [3, 16, 17]], 1.0, atol=1.0e-11, rtol=0.0)
     for i in range(n):
         check(y[i], A[i, i % 66], e[i], d[i, i % 66], q[i], v[i], u[i], o[i, i % 66])
-    print("Passed policy checks", n, "objects, 66 LI per object, 20 actions per LI.")
+    print(f"Verified 20 decisions per search region across 66 regions for each of {n} objects.")
 
 
 if __name__ == "__main__":

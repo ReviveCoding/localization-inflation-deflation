@@ -1,9 +1,8 @@
-"""LI 1.5, ltrb outward distances in anchor units. No evaluation labels at inference.
+"""Allocate search area among the four edges of a detector box.
 
-Calibrate on BDD only. Histograms keep joint event frequencies and GT scaling.
-Beyond the .5 core, exceedance events are disjoint on IoU >= .5 matches.
-A second, group-disjoint calibration part selects risk prices and evaluates
-feasibility. No policy adapts to a test batch's composition or identifiers.
+The study estimated risk curves on one subset of BDD100K and selected
+prices on a second subset. At IoU >= 0.5, misses beyond the half-width
+or half-height core are mutually exclusive across edges.
 """
 
 import numpy as np
@@ -29,8 +28,7 @@ def _area(d):
 
 
 def _risk_features(x, b, c, t, k):
-    # Common inputs describe uncertainty inside the two rank policies and CJ.
-    # Candidate model adds confidence/geometry, frontier and support statistics.
+    # Compare the reference regions and measure how strongly the proposals support each edge.
     u = c - b
     n = x[:, 12:13]
     w = x[:, 52:56]
@@ -60,14 +58,14 @@ def _inputs(x, L, r):
 
 def _learn(x, y, L, r):
     b, c, t, k = _inputs(x, L, r)
-    # Side-specific P(Y>t), E[(Y-t)+ / relative GT extent]. Never regress
-    # signed offsets against an already clipped target.
+    # For each edge estimate the probability of a miss and the mean fraction
+    # of the annotated extent left uncovered at each threshold.
     z = np.maximum(y[..., None] - _GRID, 0)
     den = 1 + y[:, :2] + y[:, 2:]
     if not (den > 0).all():
-        raise ValueError("invalid ground truth")
+        raise ValueError("Ground-truth boxes must have positive width and height")
     values = np.concatenate([(z > 0).astype(float), z / np.tile(den, 2)[..., None]], axis=2)
-    # Weak smoothing prior prevents degeneracy if no tail was observed.
+    # Smooth the tail when the sample contains no exceedances.
     prior = 0.001 * np.maximum(0, 1 - 2 * (_GRID - 0.5)) ** 3
     base = (values.sum(0) + 64 * np.r_[prior, 0.065 * prior]) / (len(x) + 64)
     tables = []
@@ -84,8 +82,7 @@ def _learn(x, y, L, r):
 
 
 def _curves(tables, x, b, c, t, k):
-    # Convex pool plus a conservative worst-bin envelope. Avoid allocating
-    # (N,features,4,42) on the host.
+    # Accumulate means and maxima without storing an (N, features, 4, 42) array.
     full = np.zeros((len(x), 4, 42))
     upper = np.zeros_like(full)
     for i, (f, (cuts, p)) in enumerate(zip(_risk_features(x, b, c, t, k), tables)):
@@ -99,8 +96,7 @@ def _curves(tables, x, b, c, t, k):
 
 
 def _take(curves, d, L):
-    # Linearly interpolate adjacent .025 survival knots. A clipped image
-    # boundary has no unobserved area beyond it.
+    # Interpolate survival probabilities on a 0.025 grid. Risk is zero at the frame.
     q = np.clip(40 * (d - 0.5), 0, 20)
     i = np.minimum(q.astype(int), 19)
     rows = np.arange(len(d))[:, None]
@@ -114,8 +110,8 @@ def _take(curves, d, L):
 
 
 def _adaptive(p, v, b, t, k):
-    # Exact quadratic inverse along a monotone shrink path. Use per-object
-    # budgets, so inference never knows the mean on the matched evaluation set.
+    # Solve the area equation separately for each object so the result is
+    # independent of the other detections in the batch.
     ref = np.minimum(_area(t), _area(k))
     goal = np.maximum(_area(b), ref - 0.01)
     need = np.maximum(0, _area(p) - goal)
@@ -152,14 +148,14 @@ def _paths(ctx, L):
         fc, rc = _take(curve, c, L)
         fh, rh = _take(curve, hi, L)
         for i in indices:
-            # Units of the dual criterion are FCR + 14 RR. Robust mode
-            # assesses cut with pessimistic risks, gain with shrunken risks.
+            # Weight containment and missed area separately. The robust rule
+            # discounts the expected gain from extending an edge.
             wf, wr = [(1, 0), (0, 14), (1, 14), (1, 20), (1, 14)][i]
             loss = (wf * (fl - fc) + wr * (rl - rc)) / np.maximum((c - lo) * price, 1e-12)
             gain = (wf * (fc - fh) + wr * (rc - rh)) / np.maximum((hi - c) * price, 1e-12)
             if i == 3:
                 gain *= 0.7
-            # The price is a smoothing scale, not a target area fraction.
+            # The floor controls how quickly trimming responds to small losses.
             floor = 0.003
             trim = (c - lo) * np.where(none, 1, np.where(both, 0, 0.30)) * floor / (floor + loss)
             add = (hi - c) * np.where(both, 1, np.where(none, 0, 0.45)) * gain / (floor + gain)
@@ -227,7 +223,7 @@ def _fit_level(tables, x, y, L, r, level):
         for value, d in menu:
             f, rec, cost = _score(d, y)
             feasible = f >= target[0] - 1e-14 and rec >= target[1] - 1e-14 and cost < ref
-            # Lexicographic empirical constraints; explicitly record infeasibility.
+            # Prefer feasible choices, then minimize the shortfall and area.
             debt = max(0, target[0] - f) + 14 * max(0, target[1] - rec)
             trials.append(
                 (
@@ -253,10 +249,10 @@ def _fit_level(tables, x, y, L, r, level):
 
 
 def fit(X, Y, L, raw, groups=None):
-    """Use only the calibration partition provided by the caller."""
+    """Fit risk tables and select prices on disjoint calibration groups."""
     X, Y, L = map(np.asarray, (X, Y, L))
     if len(X) < 2:
-        raise ValueError("need separate estimation and price data")
+        raise ValueError("Provide separate observations for risk estimation and price selection")
     unit = (
         np.arange(len(X))
         if groups is None
@@ -264,7 +260,7 @@ def fit(X, Y, L, raw, groups=None):
     )
     G = int(unit.max() + 1)
     if G < 2:
-        raise ValueError("need >=2 calibration groups")
+        raise ValueError("LI calibration requires at least two groups")
     fit_ids = np.random.default_rng(15071).permutation(G)[: max(1, int(0.64 * G))]
     train = np.isin(unit, fit_ids)
     res = {
@@ -283,10 +279,10 @@ def fit(X, Y, L, raw, groups=None):
 
 
 def predict(model, X, L, raw, level):
-    """Pure array transform; no label access or test-batch optimization."""
+    """Apply the fitted parameters at one coverage level."""
     X, L = np.asarray(X), np.asarray(L)
     if X.shape[1] < 68 or L.shape != (len(X), 4) or np.any(L < 0):
-        raise ValueError("invalid input")
+        raise ValueError("Check the feature matrix and frame limits")
     state = model[level]
     params = state["params"]
     out = {m: np.empty(L.shape, dtype=np.float64) for m in NAMES}
@@ -300,6 +296,6 @@ def predict(model, X, L, raw, level):
         partial[NAMES[-1]] = _joint(ctx, li, params[NAMES[-1]])
         for name, a in partial.items():
             if not np.isfinite(a).all():
-                raise ValueError("invalid distance")
+                raise ValueError("Expansion distances must be finite")
             out[name][sl] = np.clip(a, np.minimum(li, 0.5), li)
     return out

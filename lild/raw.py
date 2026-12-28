@@ -1,4 +1,4 @@
-"""Exact LI Raw direction on an empirical distribution of 100 scenarios."""
+"""Minimum-area expansion under a joint coverage constraint."""
 
 import numpy as np
 
@@ -6,7 +6,7 @@ _POPCOUNT = np.array([bin(i).count("1") for i in range(1 << 10)], dtype=np.uint8
 
 
 def _joint(draws, allowed=5):
-    """Exact batch equivalent of min_area_joint on 100 in-frame draws.
+    """Find the smallest rectangle that misses at most five of 100 draws.
 
     The six largest order statistics per side suffice. At most five rows
     per side can violate its smallest trial threshold. Assign one bit per

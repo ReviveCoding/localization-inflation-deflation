@@ -1,8 +1,7 @@
-"""Reference statistics for a single paired claim and Holm correction.
+"""Paired tests on cluster sums and Holm adjustment across hypotheses.
 
-Group sums are computed per independent cluster. The released CSV tables
-are aggregates. They do not contain the per-cluster observations needed to
-rerun the randomization test.
+The public tables contain aggregate estimates. Resampling requires the
+paired sums and sample sizes for each cluster.
 """
 
 import numpy as np
@@ -42,7 +41,7 @@ def trade(y, d):
 def holm(p):
     p = np.asarray([v if v is not None and np.isfinite(v) else 1 for v in p], float)
     if not ((p >= 0) & (p <= 1)).all():
-        raise ValueError("invalid p")
+        raise ValueError("Expected finite p-values between zero and one")
     idx = np.argsort(p, kind="stable")
     q = np.empty_like(p)
     q[idx] = np.minimum(1.0, np.maximum.accumulate((len(p) - np.arange(len(p))) * p[idx]))
@@ -50,9 +49,11 @@ def holm(p):
 
 
 def iut_from_group_sums(sizes, sums, draws=999999, seed=1501, block=128):
-    """One claim. Input G positive cluster sizes and G x K sums of paired differences.
-    Provide aligned clusters in identical sorted order for all tests. Return unadjusted p.
-    Use draws=9999999 for panel. This small reference is not the production engine.
+    """Return the unadjusted p-value for a joint claim across K endpoints.
+
+    Align the G cluster sizes with the rows of the G x K difference sums.
+    The study used 999,999 draws for primary comparisons and 9,999,999 for
+    the secondary panel. Return None for insufficient support or zero variance.
     """
     n = np.asarray(sizes, float)
     S = np.asarray(sums, float)
@@ -69,7 +70,7 @@ def iut_from_group_sums(sizes, sums, draws=999999, seed=1501, block=128):
             and (n == np.round(n)).all()
         )
     ):
-        raise ValueError("bad inputs")
+        raise ValueError("Check the cluster sizes and the matrix of paired differences")
     N = n.sum()
     if min(G, N**2 / (n @ n), np.count_nonzero(abs(S) > 1e-12, axis=0).min()) < 20:
         return None

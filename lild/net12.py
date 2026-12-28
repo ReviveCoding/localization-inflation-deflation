@@ -1,7 +1,8 @@
-"""LD v1.2 joint boundary distribution. Training reads q.y only for ix.
-Inputs X,C,b,L,patch are anchor-relative, with no dependence on LI. A patch
-has shape (4,2,40,80,3), outward normal by tangent, scales one and two.
-Checkpoints contain CPU tensors and Python scalars; no executable model objects.
+"""Estimate the joint distribution of the four box edges.
+
+Training uses labels only for the requested indices. At inference the
+network reads the detector features, frame limits and optional image
+strips. Each visual sample has shape (4, 2, 40, 80, 3).
 """
 
 import math, warnings
@@ -44,7 +45,7 @@ def _features(q, ix, tier):
         )
     f = np.concatenate(feats, 1).astype("f")
     if not np.isfinite(f).all() or not np.isfinite(L).all():
-        raise ValueError("bad detector geometry")
+        raise ValueError("Detector features and frame limits must be finite")
     return f, s, L
 
 
@@ -82,8 +83,8 @@ def _groups(C):
 def _association(q, ix, c, y):
     if getattr(q, "assoc", None) is not None:
         return np.array(q.assoc[ix], dtype="f")
-    # A positive requires all competing cars. For sparse caches the target is
-    # left missing except for definite negatives. Never read another split.
+    # A positive association requires annotations for all competing cars.
+    # With incomplete labels, retain only definite negatives.
     b = np.array(q.b[ix], float)
     wh = np.tile(b[:, 2:] - b[:, :2], 2) * [-1, -1, 1, 1]
     G = b + wh * y
@@ -110,12 +111,11 @@ def _association(q, ix, c, y):
 def _cf_residual(q, ix, x, y, seed):
     if getattr(q, "oof", None) is not None:
         return y - np.array(q.oof[ix], dtype="f")
-    # Cheap, tier-matched out-of-fold anchor regression when the outer
-    # cross-fitting driver hasn't provided learned residuals.
+    # Estimate out-of-fold residuals at the current feature tier if none were supplied.
     groups = np.asarray(q.group[ix])
     keys = np.random.default_rng(seed).permutation(np.unique(groups))
     if len(keys) < 2:
-        raise ValueError("bias cross-fitting needs two distinct groups")
+        raise ValueError("Bias estimation requires at least two groups")
     fold = np.isin(groups, keys[::2])
     r = y.copy()
     for valid in (fold, ~fold):
@@ -212,7 +212,7 @@ class _Visual(nn.Module):
         mask = (pos > L[:, :, None, None]) | (pos < (-1 - L.roll(2, 1))[:, :, None, None])
         mask = mask.reshape(-1, 1, 40, 1).expand(-1, 1, -1, 80).float()
         f = self.cnn(torch.cat(((z - z.mean((2, 3), True)) * 2, 4 * edge, 6 * edge.abs(), mask), 1))
-        # 9 tangent bins. Bottom has separate left/center/right 3-bin descriptors.
+        # Split the nine bottom-edge bins into left, center and right groups.
         v = torch.cat((f.mean(3), f.amax(3)), 1).reshape(n, 4, 2, 32, 40).transpose(-1, -2)
         bottom = (
             f.reshape(n, 4, 2, 16, 40, 3, 3)[:, 3]
@@ -450,8 +450,7 @@ def _loss(pred, X, Y):
     w = logits.softmax(1)
     eps = torch.randn(len(y), 4, 16, 8, device=y.device)
     d = _sample(mu, A, eps, L)
-    # Outside-frame proposals are overwhelmingly rare after normalization.
-    # Discard their contribution in training, resample in inference.
+    # Mask invalid boxes during training and resample them at inference.
     valid = _valid(d)
     d = torch.where(valid[..., None], d, torch.zeros_like(d))
     mass = w[:, :, None] * valid.float()
@@ -509,7 +508,7 @@ def fit(q, ix, tier, visual, seed, epochs=9, device="cpu"):
     visual = bool(visual)
     seed = int(seed)
     if tier not in (1, 2, 3, 4) or epochs < 1 or not len(ix):
-        raise ValueError("bad training parameters")
+        raise ValueError("Invalid training configuration")
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed)
     data = _Data(q, ix, tier, visual, seed=seed)
@@ -530,7 +529,7 @@ def fit(q, ix, tier, visual, seed, epochs=9, device="cpu"):
             total += loss.detach() * len(batch)
         losses.append(float(total.cpu()) / len(ix))
         if not math.isfinite(losses[-1]):
-            raise ArithmeticError("nonfinite training objective")
+            raise ArithmeticError("Training produced a nonfinite loss")
     return {
         "tier": tier,
         "visual": visual,
@@ -576,7 +575,7 @@ def _mixsample(mu, A, w, L, u, eps):
         if bool(failed.any()):
             d[failed] = 0
             warnings.warn(
-                "LD12 no 128 valid scenarios after 1024 extra draws, original fallback count %d"
+                "Fewer than 128 valid boxes after 1,024 extra draws. Keeping %d original detections."
                 % int(failed.sum())
             )
     return d
@@ -606,10 +605,10 @@ def _batches(ck, q, ix, device):
 
 @torch.no_grad()
 def calibrate(model, q, ix, device="cpu"):
-    """Temperature estimated from separate groups using joint energy score."""
+    """Choose the temperature that minimizes the energy score on calibration data."""
     ix = _index(q, ix)
     if not len(ix):
-        raise ValueError("empty calibration sample")
+        raise ValueError("The calibration sample is empty")
     temps = [1.0, 0.7, 1.5, 2.0]
     total = np.zeros(len(temps))
     u, eps = _qmc(model["seed"] + 99, device)
@@ -630,10 +629,10 @@ def calibrate(model, q, ix, device="cpu"):
 
 @torch.no_grad()
 def draws(model, q, ix, device="cpu", return_aux=False):
-    """No GT or LI accesses at inference. Optional visual peaks, uncertainty, q."""
+    """Draw 128 boxes per anchor before applying any search limits."""
     ix = _index(q, ix)
     if not len(ix):
-        raise ValueError("empty draw request")
+        raise ValueError("Select at least one detection to sample")
     u, eps = _qmc(model["seed"], device)
     rows = []
     aux = {"quality": [], "expert_dispersion": [], "peaks": [], "medians": []}
@@ -654,7 +653,7 @@ def draws(model, q, ix, device="cpu", return_aux=False):
             aux["peaks"].append(_peaks(vis, X["s"], X["L"]).cpu().numpy())
     ans = np.minimum(np.concatenate(rows).astype(np.float64), q.L[ix, None])
     if not np.isfinite(ans).all() or not (1 + ans[:, :, :2] + ans[:, :, 2:] > 0).all():
-        raise ValueError("invalid draws")
+        raise ValueError("Sampled boxes must be finite and have positive area")
     return (ans, {k: np.concatenate(v) for k, v in aux.items()}) if return_aux else ans
 
 
@@ -711,7 +710,7 @@ def selftest(device="cpu"):
             test.X = q.X.copy()
             test.X[:, 12:] = np.nan
         np.testing.assert_allclose(draws(ck, test, ix, device=device), d, atol=1e-6)
-        print("net12 ok", t, v, round(ck["loss"][-1], 5), flush=True)
+        print(f"Tier {t}, visual={v}, final loss {ck['loss'][-1]:.5f}", flush=True)
 
 
 if __name__ == "__main__":
