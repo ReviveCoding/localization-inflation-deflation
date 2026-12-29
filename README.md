@@ -4,7 +4,7 @@ A detector can find a car and still cut off the front bumper. A lower-scoring pr
 
 On 1,196 matched cars in Open Images validation, the number of boxes with an intersection over union (IoU) of at least 0.95 rose from 194 to 287. Of the original detections, 121 crossed that threshold after refinement and 28 fell below it. Mean IoU improved from 85.80% to 86.47%.
 
-[Pretrained models](docs/weights.md) · [Method](docs/design.md) · [Evaluation](docs/evaluation.md) · [Release files](https://github.com/ReviveCoding/localization-inflation-deflation/releases/tag/v0.2.1)
+[Pretrained models](docs/weights.md) · [Method](docs/design.md) · [Evaluation](docs/evaluation.md) · [Report design and comparisons](docs/report/) · [Release files](https://github.com/ReviveCoding/localization-inflation-deflation/releases/tag/v0.2.1)
 
 ## How it works
 
@@ -58,6 +58,9 @@ Target-specific training outperformed transfer with target calibration on all th
 | [Starter weights, 2.1 MB](https://github.com/ReviveCoding/localization-inflation-deflation/releases/download/v0.2.1/lild-starter-v0.2.1.zip) | Five visual LD models and their fitted decision rules |
 | [All weights, 25.7 MB](https://github.com/ReviveCoding/localization-inflation-deflation/releases/download/v0.2.1/lild-weights-v0.2.1.zip) | 80 LD models including the starter set, 320 decision heads and LI calibration tables for YOLOv5s and YOLOv5m |
 | [Results, 5.7 MB](https://github.com/ReviveCoding/localization-inflation-deflation/releases/download/v0.2.1/lild-results-v0.2.1.zip) | 55 analysis tables, test results for each sample and an offline verification script |
+| [Report design](docs/report/LI_LD_Report_Design.pdf) | Study outline, mathematical results and comparisons with individual baselines |
+| [Comparison tables](https://github.com/ReviveCoding/localization-inflation-deflation/raw/refs/heads/main/docs/report/LI_LD_Comparisons.html) | Download and open locally to explore 2,690 alternatives and export filtered results |
+| [LaTeX source](https://github.com/ReviveCoding/localization-inflation-deflation/raw/refs/heads/main/docs/report/LI_LD_LaTeX.zip) | [Twelve table panels](docs/report/latex/comparison_tables.pdf), the report outline and scripts to rebuild the tables |
 
 ## Source and tests
 

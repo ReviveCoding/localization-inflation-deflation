@@ -1,0 +1,11 @@
+\begingroup
+\par\medskip\noindent\textbf{19. Improvements across 25 development conditions}\par\nobreak\smallskip
+\noindent\begin{minipage}{\linewidth}\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
+Method & R & P & IoU & All three & All, stable & IoU, stable \\ \midrule
+Robust LD & 25 & 4 & 25 & 4 & 2 & 24 \\
+Calibrated gain & 25 & 24 & 25 & 24 & 11 & 21 \\
+Joint risk & 25 & 7 & 25 & 7 & 4 & 24 \\
+\bottomrule\end{tabular*}\par\smallskip
+\footnotesize The first four counts describe the ensemble versus the original detector. The last two require every seed and the ensemble to improve on all three metrics or on IoU alone. Sixteen VOC settings overlap.\par\end{minipage}\par\medskip
+\endgroup

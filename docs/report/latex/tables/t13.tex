@@ -1,0 +1,17 @@
+\begingroup
+\par\medskip\noindent\textbf{13. Localization of matched cars on Open Images}\par\nobreak\smallskip
+\noindent\begin{minipage}{\linewidth}\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}\toprule
+Sample & Method & R & P & IoU & $\geq .95$ & Gains & Losses \\ \midrule
+Validation & YOLOv5s & 92.700 & 92.264 & 85.801 & 194 & n/a & n/a \\
+Validation & Robust LD & 93.262 & 92.433 & 86.468 & 287 & 262 & 96 \\
+Validation & Calibrated gain & 92.959 & 92.486 & 86.229 & 253 & 99 & 14 \\
+Validation & Joint risk & 93.378 & 92.327 & 86.482 & 287 & 237 & 67 \\
+\midrule
+Replication & YOLOv5s & 93.456 & 92.640 & 86.737 & 59 & n/a & n/a \\
+Replication & Robust LD & 93.941 & 93.005 & 87.549 & 86 & 72 & 20 \\
+Replication & Calibrated gain & 93.667 & 92.859 & 87.136 & 74 & 27 & 3 \\
+Replication & Joint risk & 94.011 & 92.788 & 87.427 & 83 & 63 & 14 \\
+\bottomrule\end{tabular*}\par\smallskip
+\footnotesize R, P and IoU are per-object means in percent. The final three columns count cars at IoU $\geq 0.95$ and those gaining or losing more than two IoU points relative to YOLOv5s. All three LD rules use LI Raw.\par\end{minipage}\par\medskip
+\endgroup

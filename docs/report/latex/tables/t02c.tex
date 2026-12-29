@@ -1,0 +1,20 @@
+\begingroup
+\par\medskip\noindent\textbf{2C. Decision controls under the Constrained Joint search limit}\par\nobreak\smallskip
+\noindent\begin{minipage}{\linewidth}\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
+Comparator & V R & V P & V IoU & Rpl R & Rpl P & Rpl IoU \\ \midrule
+Single expert & $-0.051$ & $+0.061$ & $+0.008$ & $-0.029$ & $+0.021$ & $+0.002$ \\
+Whole-box gate & $-0.039$ & $+0.191$ & $+0.140$ & $+0.048$ & $+0.175$ & $+0.173$ \\
+Coordinate mean & $+0.117$ & $-0.017$ & $+0.091$ & $+0.122$ & $+0.090$ & $+0.202$ \\
+Directional median & $+0.164$ & $-0.033$ & $+0.120$ & $+0.154$ & $+0.066$ & $+0.228$ \\
+Signed regression & $+0.763$ & $-0.286$ & $+0.414$ & $+0.687$ & $-0.341$ & $+0.305$ \\
+Original + residual & $+0.220$ & $+0.708$ & $+0.803$ & $+0.115$ & $+0.510$ & $+0.565$ \\
+Translation at fixed area & $+0.438$ & $+0.048$ & $+0.441$ & $+0.487$ & $+0.352$ & $+0.755$ \\
+Reshaping at fixed area & $+0.549$ & $+0.171$ & $+0.653$ & $+0.469$ & $+0.360$ & $+0.783$ \\
+\midrule
+Uncalibrated search & $+0.035$ & $+0.022$ & $+0.036$ & $+0.045$ & $+0.038$ & $+0.047$ \\
+\midrule
+Risk-neutral Pareto & $-0.536$ & $+0.783$ & $+0.244$ & $-0.469$ & $+0.775$ & $+0.307$ \\
+\bottomrule\end{tabular*}\par\smallskip
+\footnotesize V denotes validation and Rpl denotes separate replication. R is region recall and P is region precision. Target training throughout. Compare robust LD to controls 1 to 8, calibrated gain to uncalibrated search and joint risk to the risk-neutral control. Values are changes in pp.\par\end{minipage}\par\medskip
+\endgroup

@@ -1,0 +1,23 @@
+\begingroup
+\par\medskip\noindent\textbf{2B. Differences from earlier systems}\par\nobreak\smallskip
+\noindent\begin{minipage}{\linewidth}\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
+Comparator & V R & V P & V IoU & Rpl R & Rpl P & Rpl IoU \\ \midrule
+Uniform tightening & $-3.640$ & $+11.812$ & $+8.143$ & $-3.067$ & $+12.034$ & $+8.894$ \\
+Weighted fusion, internal & $+0.905$ & $-0.007$ & $+0.839$ & $+0.732$ & $+0.224$ & $+0.935$ \\
+Direct edge regression & $-0.272$ & $+1.638$ & $+1.298$ & $-0.328$ & $+1.876$ & $+1.538$ \\
+Direct center prediction & $+0.112$ & $+1.573$ & $+1.564$ & $+0.064$ & $+1.816$ & $+1.793$ \\
+Clipped direct prediction & $-0.272$ & $+1.638$ & $+1.298$ & $-0.328$ & $+1.876$ & $+1.538$ \\
+Free joint prediction & $-0.612$ & $+2.207$ & $+1.510$ & $-0.627$ & $+2.409$ & $+1.735$ \\
+Multitask prediction & $-0.300$ & $+2.151$ & $+1.766$ & $-0.396$ & $+2.458$ & $+2.051$ \\
+ABC, refitted & $-1.563$ & $+2.895$ & $+1.320$ & $-1.480$ & $+3.083$ & $+1.648$ \\
+Raw, 98th statistic & $-5.608$ & $+22.028$ & $+16.767$ & $-5.088$ & $+21.294$ & $+16.476$ \\
+LI v1.1, 98th statistic & $-5.675$ & $+22.918$ & $+17.602$ & $-5.110$ & $+22.243$ & $+17.389$ \\
+\midrule
+Direct Pareto rule & $+0.576$ & $+0.197$ & $+0.694$ & $+0.435$ & $+0.360$ & $+0.764$ \\
+Quantile + learned gate & $-0.826$ & $+2.218$ & $+1.344$ & $-0.860$ & $+2.449$ & $+1.594$ \\
+Joint end-to-end rule & $-0.439$ & $+2.502$ & $+1.943$ & $-0.346$ & $+2.772$ & $+2.360$ \\
+Gain rule, original limits & $+0.563$ & $+0.169$ & $+0.667$ & $+0.485$ & $+0.365$ & $+0.812$ \\
+\bottomrule\end{tabular*}\par\smallskip
+\footnotesize V denotes validation and Rpl denotes separate replication. R is region recall and P is region precision. LI Raw with robust LD minus each recorded configuration in pp. Weighted fusion denotes the internal control. These observed differences do not isolate individual components.\par\end{minipage}\par\medskip
+\endgroup

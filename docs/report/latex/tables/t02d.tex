@@ -1,0 +1,25 @@
+\begingroup
+\par\medskip\noindent\textbf{2D. Alternative search regions with robust LD}\par\nobreak\smallskip
+\noindent\begin{minipage}{\linewidth}\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
+Limit & V area & Rpl area & V FCR & Rpl FCR & V same & Rpl same \\ \midrule
+LI Raw & 2.632 & 2.366 & 97.16 & 98.12 & 1,196 & 319 \\
+Original-box limit & 1.000 & 1.000 & 10.79 & 14.11 & 99 & 27 \\
+Uniform Expansion & 2.757 & 2.690 & 98.66 & 98.43 & 1,190 & 318 \\
+Envelope + margin & 2.424 & 2.342 & 98.66 & 99.37 & 1,190 & 318 \\
+Nearest neighbors & 2.272 & 2.179 & 95.99 & 95.30 & 1,185 & 318 \\
+Candidate KNN & 2.288 & 2.184 & 96.40 & 96.55 & 1,189 & 318 \\
+ExtraTrees & 2.272 & 2.164 & 97.07 & 97.49 & 1,190 & 318 \\
+\midrule
+LI v1.0 & 1.475 & 1.468 & 78.01 & 79.00 & 992 & 270 \\
+LI v1.1 & 2.493 & 2.264 & 97.24 & 97.49 & 1,190 & 318 \\
+LI v1.2 & 2.493 & 2.264 & 97.24 & 97.49 & 1,190 & 318 \\
+LI Adaptive & 3.052 & 2.976 & 99.25 & 99.69 & 1,190 & 318 \\
+LI Competitive Joint & 3.353 & 3.238 & 99.75 & 100.00 & 1,190 & 318 \\
+Constrained Joint & 3.557 & 3.460 & 99.67 & 100.00 & 1,190 & 318 \\
+\midrule
+TreeRank & 3.491 & 3.396 & 99.58 & 100.00 & 1,190 & 318 \\
+LIrank & 3.495 & 3.394 & 99.58 & 100.00 & 1,190 & 318 \\
+\bottomrule\end{tabular*}\par\smallskip
+\footnotesize V denotes validation and Rpl denotes separate replication. Area is a mean multiple of the detector box area. FCR is full capture in percent before LD. Same counts final boxes matching LI Raw among 1,196 and 319 cars.\par\end{minipage}\par\medskip
+\endgroup

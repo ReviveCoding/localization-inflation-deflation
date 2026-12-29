@@ -1,0 +1,10 @@
+\begingroup
+\par\medskip\noindent\textbf{17. Decomposition of the IoU shortfall}\par\nobreak\smallskip
+\noindent\begin{minipage}{\linewidth}\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+Sample & Outside region & Lost in LD & Excess area & Total \\ \midrule
+Validation & 0.231 & 6.507 & 6.794 & 13.532 \\
+Replication & 0.077 & 5.982 & 6.392 & 12.451 \\
+\bottomrule\end{tabular*}\par\smallskip
+\footnotesize Let $S$ denote the inflated region, $B$ the final box inside $S$ and $G$ the annotation. The terms are $1-R(S,G)$, $R(S,G)-R(B,G)$ and $R(B,G)-J(B,G)$ in pp. The equality holds before rounding.\par\end{minipage}\par\medskip
+\endgroup

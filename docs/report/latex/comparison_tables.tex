@@ -1,0 +1,41 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{booktabs,amsmath}
+\setlength{\parindent}{0pt}
+\raggedbottom
+\begin{document}
+{\LARGE Risk-Aware Localization Inflation and Deflation\par}
+\smallskip
+{\small Comparison tables for the report design \quad LI 1.5 and LD 1.2 \quad Data v0.2.1\par}
+\bigskip
+Each comparison uses cars matched to an original YOLOv5s detection at IoU $\geq 0.50$. Validation has 1,196 cars and the separate exploratory replication has 319. Report percentage-point differences from unrounded values.
+\input{tables/t02a}
+\input{tables/t02b}
+\clearpage
+{\Large Search limits and decision controls\par}
+\input{tables/t02c}
+\input{tables/t02d}
+\clearpage
+{\Large Independent results and adjusted bounds\par}
+\input{tables/t13}
+\input{tables/t14}
+\input{tables/t16}
+\clearpage
+{\Large High-overlap transitions and geometric effects\par}
+\input{tables/t15}
+\input{tables/t17}
+\input{tables/t18}
+\clearpage
+{\Large Development and cost sensitivity\par}
+\input{tables/t19}
+\input{tables/t20}
+\bigskip
+\textbf{Reading the comparisons}\par
+The historical panel compares the entire system with earlier configurations. Only panel 2C fixes the search limit for decision controls. Panel 2D keeps the rule fixed and changes the search region. Neither panel measures inference speed. The three decision policies in panel 13 share LI Raw. The prespecified primary system is robust LD with direct target training.
+\par\medskip
+\textbf{Scope of inference}\par
+Open Images validation is primary. The remaining test subset is a separate exploratory replication. The direct target training claim against adapted transfer had Holm-adjusted $p=0.00007139$ and $0.03414$ in the two samples. The registered joint claims against collections of baselines did not pass. Use panel 14 for any statement about adjusted differences against a particular comparator.
+\par\medskip
+\textbf{Source}\par
+ReviveCoding, \texttt{localization-inflation-deflation}, release v0.2.1. The companion Python script rebuilds all twelve panels from the published aggregate archive.
+\end{document}

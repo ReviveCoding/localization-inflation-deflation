@@ -1,0 +1,20 @@
+\begingroup
+\par\medskip\noindent\textbf{2A. LI Raw with target-trained robust LD}\par\nobreak\smallskip
+\noindent\begin{minipage}{\linewidth}\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
+Comparator & V R & V P & V IoU & Rpl R & Rpl P & Rpl IoU \\ \midrule
+YOLOv5s unchanged & $+0.563$ & $+0.169$ & $+0.667$ & $+0.485$ & $+0.365$ & $+0.812$ \\
+Vertical + residual & $-0.642$ & $+3.007$ & $+2.264$ & $-0.470$ & $+3.105$ & $+2.575$ \\
+KNN + decision & $+0.620$ & $+0.300$ & $+0.822$ & $+0.585$ & $+0.540$ & $+1.049$ \\
+\midrule
+Vertical, refitted & $+0.721$ & $+0.404$ & $+1.034$ & $+0.571$ & $+0.590$ & $+1.104$ \\
+KNN, refitted & $+0.439$ & $+0.065$ & $+0.480$ & $+0.391$ & $+0.290$ & $+0.658$ \\
+Selected control & $-0.051$ & $+0.062$ & $+0.009$ & $-0.029$ & $+0.021$ & $+0.002$ \\
+\midrule
+Candidates only & $+0.157$ & $+0.383$ & $+0.513$ & $+0.132$ & $+0.522$ & $+0.598$ \\
+Image strips only & $+0.214$ & $-0.187$ & $+0.015$ & $+0.170$ & $-0.061$ & $+0.115$ \\
+\midrule
+Adapted transfer & $+0.360$ & $+0.340$ & $+0.642$ & $+0.297$ & $+0.541$ & $+0.805$ \\
+\bottomrule\end{tabular*}\par\smallskip
+\footnotesize V denotes validation and Rpl denotes separate replication. R is region recall and P is region precision. Values in pp subtract each comparator from the same prespecified model. Component bounds appear in panel 14.\par\end{minipage}\par\medskip
+\endgroup

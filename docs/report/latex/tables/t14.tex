@@ -1,0 +1,20 @@
+\begingroup
+\par\medskip\noindent\textbf{14. Simultaneous one-sided component lower bounds}\par\nobreak\smallskip
+\noindent\begin{minipage}{\linewidth}\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
+Comparator & V R & V P & V IoU & Rpl R & Rpl P & Rpl IoU \\ \midrule
+YOLOv5s unchanged & $+0.369$ & $-0.047$ & $+0.435$ & $+0.118$ & $-0.059$ & $+0.396$ \\
+Vertical + residual & $-1.024$ & $+2.357$ & $+1.724$ & $-1.199$ & $+1.369$ & $+1.116$ \\
+KNN + decision & $+0.416$ & $+0.072$ & $+0.573$ & $+0.192$ & $+0.112$ & $+0.616$ \\
+\midrule
+Vertical, refitted & $+0.501$ & $+0.180$ & $+0.767$ & $+0.144$ & $+0.139$ & $+0.558$ \\
+KNN, refitted & $+0.249$ & $-0.146$ & $+0.247$ & $-0.019$ & $-0.091$ & $+0.247$ \\
+Selected control & $-0.100$ & $+0.004$ & $-0.054$ & $-0.125$ & $-0.085$ & $-0.130$ \\
+\midrule
+Candidates only & $+0.021$ & $+0.231$ & $+0.333$ & $-0.102$ & $+0.309$ & $+0.320$ \\
+Image strips only & $+0.053$ & $-0.364$ & $-0.173$ & $-0.114$ & $-0.474$ & $-0.264$ \\
+\midrule
+Adapted transfer & $+0.151$ & $+0.082$ & $+0.397$ & $-0.047$ & $+0.032$ & $+0.346$ \\
+\bottomrule\end{tabular*}\par\smallskip
+\footnotesize V denotes validation and Rpl denotes separate replication. R is region recall and P is region precision. Bonferroni lower bounds in pp use 84 components per sample. The separate Holm procedure tests all required endpoints within a claim, then adjusts for the ten claims. Only direct target training versus transfer passed in both samples.\par\end{minipage}\par\medskip
+\endgroup

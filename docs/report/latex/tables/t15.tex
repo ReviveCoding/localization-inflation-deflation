@@ -1,0 +1,21 @@
+\begingroup
+\par\medskip\noindent\textbf{15. Movement across IoU thresholds}\par\nobreak\smallskip
+\noindent\begin{minipage}{\linewidth}\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
+Sample & Threshold & Original & Refined & In & Out & Net (pp) \\ \midrule
+Validation & 0.50 & 1196 & 1191 & 0 & 5 & $-0.418$ \\
+Validation & 0.75 & 1013 & 1016 & 16 & 13 & $+0.251$ \\
+Validation & 0.80 & 902 & 914 & 25 & 13 & $+1.003$ \\
+Validation & 0.85 & 779 & 784 & 23 & 18 & $+0.418$ \\
+Validation & 0.90 & 568 & 607 & 62 & 23 & $+3.261$ \\
+Validation & 0.95 & 194 & 287 & 121 & 28 & $+7.776$ \\
+\midrule
+Replication & 0.50 & 319 & 318 & 0 & 1 & $-0.313$ \\
+Replication & 0.75 & 270 & 271 & 4 & 3 & $+0.313$ \\
+Replication & 0.80 & 249 & 255 & 7 & 1 & $+1.881$ \\
+Replication & 0.85 & 220 & 226 & 9 & 3 & $+1.881$ \\
+Replication & 0.90 & 163 & 178 & 21 & 6 & $+4.702$ \\
+Replication & 0.95 & 59 & 86 & 29 & 2 & $+8.464$ \\
+\bottomrule\end{tabular*}\par\smallskip
+\footnotesize The original match defines cohort membership. In and out refer to crossing the specified IoU threshold after refinement by LI Raw and robust LD. The net rate change in pp uses all matched cars in that sample.\par\end{minipage}\par\medskip
+\endgroup
